@@ -1,7 +1,7 @@
 import os
 import shutil
 from pathlib import Path
-from tkinter import Image
+from PIL import Image
 from common import Color, ColorMap
 from image import map_image
 
