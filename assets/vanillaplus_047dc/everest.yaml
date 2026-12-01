@@ -1,0 +1,5 @@
+﻿- Name: AdditionalVanilla
+  Version: 1.2.1
+  Dependencies:
+    - Name: Everest
+      Version: 1.0.0
