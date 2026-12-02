@@ -50,10 +50,43 @@ def get_all_colors_in_dir(dir: Path) -> list[Color]:
     return colors
 
 
-def greedy_shitfuck(dir: Path) -> Tuple[List[Color], Dict[Path, Im]]:
+def greedy_shitfuck(colors: List[Color], dir: Path) -> Dict[Path, Im]:
     """
-    Does everything because why the hell not. Returns a tuple that has:
-    - list of all colors in the dir (most common first)
-    - a mapping of Path to Image which has the smallest set of images that covers all colors
+    No longer does everything because fuck that. Given a list of Colors returns
+    mapping of Path to Image which has the smallest set of images that covers all colors
     """
-    return
+    result = {}
+
+    while colors:
+        best_path: Path = None
+        best_image: Im = None
+        best_relevant_colors: List[Color]
+        best_num_of_colors: int = 0
+        best_lowest_color_count: int = 0
+
+        for dirpath, dirnames, filenames in os.walk(dir):
+            for filename in filenames:
+                if not filename.lower().endswith(".png"): continue
+
+                path = Path(dirpath) / filename 
+                with Image.open(path) as im:
+                    color_counts = im.getcolors()
+                    relevant_colors = [(count, color) for count, color in color_counts if color in colors]
+                    if not relevant_colors: continue
+
+                    num_of_colors = len(relevant_colors)
+                    lowest_color_count = min(relevant_colors, key=lambda x: x[0])[0]
+                    
+                    if num_of_colors < best_num_of_colors: continue
+                    if num_of_colors == best_num_of_colors and lowest_color_count <= best_lowest_color_count: continue
+                    best_path = path
+                    best_image = im.copy()
+                    best_relevant_colors = relevant_colors
+                    best_num_of_colors = num_of_colors
+                    best_lowest_color_count = lowest_color_count
+        if best_num_of_colors == 0: break
+
+        result[best_path] = best_image
+        colors = [color for color in colors if color not in best_relevant_colors]
+
+    return result
