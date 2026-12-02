@@ -76,6 +76,7 @@ def greedy_shitfuck(colors: List[Color], dir: Path) -> Dict[Path, Im]:
 
                     num_of_colors = len(relevant_colors)
                     lowest_color_count = min(relevant_colors, key=lambda x: x[0])[0]
+                    relevant_colors = [color for count, color in relevant_colors]
                     
                     if num_of_colors < best_num_of_colors: continue
                     if num_of_colors == best_num_of_colors and lowest_color_count <= best_lowest_color_count: continue
@@ -88,5 +89,6 @@ def greedy_shitfuck(colors: List[Color], dir: Path) -> Dict[Path, Im]:
 
         result[best_path] = best_image
         colors = [color for color in colors if color not in best_relevant_colors]
+        print(f"Added {best_path}")
 
     return result
