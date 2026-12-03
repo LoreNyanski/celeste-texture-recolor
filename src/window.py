@@ -121,4 +121,4 @@ if __name__ == "__main__":
     display_mapping(left_frame, dict_ref, a)
     
     root.mainloop()
-    print(color_map)
+    print(dict_ref)
