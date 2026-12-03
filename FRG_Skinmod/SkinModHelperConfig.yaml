@@ -1,5 +1,5 @@
 - SkinName: "FRG_default"             # The name and dialog id of your skin.
-  Player_List: true                           # Whether the skin should appear in mod options. Useful for map makers or a no backpack skin.
+  Player_List: false                           # Whether the skin should appear in mod options. Useful for map makers or a no backpack skin.
   Silhouette_List: false                        # Can this skin be used as a skin for the playback/silhouette.
   Character_ID: "FRG_default"         # This is the sprite id of your skin in Sprites.xml
   OtherSprite_Path: "FRG/default"     # The Path to the secondary Sprites.xml that you use to override other entities like lookouts, boosters, benches etc.
