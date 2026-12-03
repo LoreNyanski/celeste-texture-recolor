@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from typing import List
 import tkinter as tk
 from PIL import Image, ImageTk
 from common import ColorMap
@@ -7,7 +8,7 @@ import re
 
 root = tk.Tk()
 root.title("My App")
-root.geometry("300x200")
+root.geometry("800x600")
 
 
 def color_to_hex(color):
@@ -69,33 +70,52 @@ def display_mapping(root, color_map: ColorMap, on_map_change: Callable[[ColorMap
         entry.grid(row=i, column=1)
 
 
-def display_images(root, image: Image.Image, color_map: ColorMap):
-    scale = 2
+def get_tk_image_label(root, image: Image.Image):
+    tk_img = ImageTk.PhotoImage(image)
+    label = tk.Label(root, image=tk_img)
+    label.image = tk_img
+    return label
 
-    image = image.resize((image.width * scale, image.height * scale), Image.Resampling.NEAREST)
-    img = ImageTk.PhotoImage(image)
-    label = tk.Label(root, image=img)
-    label.image = img #you have to set image here as well other wise the garbage collector fucks you
+
+def int_upscale(image: Image.Image, factor: int = 1):
+    return image.resize((image.width * factor, image.height * factor), Image.Resampling.NEAREST)
+
+
+def display_images(root, images: List[Image.Image], color_map: ColorMap):
+    scale = 3
+
+    for i, image in enumerate(images):
+        label = get_tk_image_label(root, int_upscale(image, scale))
+        label.grid(row=i, column=0)
+
+        label = get_tk_image_label(root, int_upscale(map_image(image, color_map), scale))
+        label.grid(row=i, column=1)
+
+
+    # label.image = tk_img #you have to set image here as well other wise the garbage collector fucks you
     
-    label.grid(row=0, column=0)
+    # label.grid(row=0, column=0)
 
-    image = image.resize((image.width * scale, image.height * scale), Image.Resampling.NEAREST)
-    image = map_image(image, color_map)
-
-    img = ImageTk.PhotoImage(image)
-    label = tk.Label(root, image=img)
-    label.image = img #you have to set image here as well other wise the garbage collector fucks you
+    # recolored_image = map_image(image, color_map)
+    # resized_image = recolored_image.resize((recolored_image.width * scale, recolored_image.height * scale), Image.Resampling.NEAREST) 
+    # tk_recolored_img = ImageTk.PhotoImage(resized_image)
+    # label = tk.Label(root, image=tk_recolored_img)
+    # label.image = tk_recolored_img #you have to set image here as well other wise the garbage collector fucks you
     
-    label.grid(row=0, column=1)
+    # label.grid(row=0, column=1)
 
 
 if __name__ == "__main__":
     dict_ref = {}
-    img = Image.open("./assets/vanillaplus_047dc/Graphics/Atlases/Gameplay/cutscenes/payphone/badeline04.png")
-    colors = get_all_colors(img)
-
-    for k in colors:
-        dict_ref[k] = k
+    imgs = [
+        Image.open(r"assets\vanillaplus_047dc\Graphics\Atlases\Gameplay\characters\player_no_backpack\sleep19.png"),
+        Image.open(r"assets\vanillaplus_047dc\Graphics\Atlases\Gameplay\characters\player_no_backpack\bubble.png"),
+        Image.open(r"assets\vanillaplus_047dc\Graphics\Atlases\Gameplay\characters\player_no_backpack\death_h04.png")
+    ]
+    for img in imgs:
+        colors = get_all_colors(img)
+        for k in colors:
+            dict_ref[k] = k
 
     container = tk.Frame(root)
     container.pack(fill=tk.BOTH, expand=True)
@@ -108,7 +128,7 @@ if __name__ == "__main__":
     right_frame.grid(row=0, column=1)
 
     def a():
-        display_images(right_frame, img, dict_ref)
+        display_images(right_frame, imgs, dict_ref)
 
     a()    
     display_mapping(left_frame, dict_ref, a)
