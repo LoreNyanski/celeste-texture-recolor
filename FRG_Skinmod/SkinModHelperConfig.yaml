@@ -1,0 +1,40 @@
+- SkinName: "FRG_default"             # The name and dialog id of your skin.
+  Player_List: true                           # Whether the skin should appear in mod options. Useful for map makers or a no backpack skin.
+  Silhouette_List: false                        # Can this skin be used as a skin for the playback/silhouette.
+  Character_ID: "FRG_default"         # This is the sprite id of your skin in Sprites.xml
+  OtherSprite_Path: "FRG/default"     # The Path to the secondary Sprites.xml that you use to override other entities like lookouts, boosters, benches etc.
+  Mod: "FRG_Skinmod_Grouping"     # The dialog id of your skin. Useful if your mod has multiple skins in it.
+
+- SkinName: "FRG_default_NB"          # _NB is a special identifier that sets this skin as a no backpack skin. This affects sfx and changes you to this skin if you backpack gets disabled.
+  Player_List: false
+  Silhouette_List: false       
+  Character_ID: "FRG_default_no_backpack"
+  OtherSprite_Path: "FRG/default_no_backpack"
+
+
+
+- SkinName: "FRG_Lore"             # The name and dialog id of your skin.
+  Player_List: true                             # Whether the skin should appear in mod options. Useful for map makers or a no backpack skin.
+  Silhouette_List: false                        # Can this skin be used as a skin for the playback/silhouette.
+  Character_ID: "FRG_Lore"         # This is the sprite id of your skin in Sprites.xml
+  OtherSprite_Path: "FRG/Lore"     # The Path to the secondary Sprites.xml that you use to override other entities like lookouts, boosters, benches etc.
+  Mod: "FRG_Skinmod_Grouping"     # The dialog id of your skin. Useful if your mod has multiple skins in it.
+
+- SkinName: "FRG_Lore_NB"          # _NB is a special identifier that sets this skin as a no backpack skin. This affects sfx and changes you to this skin if you backpack gets disabled.
+  Player_List: false
+  Silhouette_List: false       
+  Character_ID: "FRG_Lore_no_backpack"
+  OtherSprite_Path: "FRG/Lore_no_backpack"
+
+- SkinName: "FRG_Hank"             # The name and dialog id of your skin.
+  Player_List: true                             # Whether the skin should appear in mod options. Useful for map makers or a no backpack skin.
+  Silhouette_List: false                        # Can this skin be used as a skin for the playback/silhouette.
+  Character_ID: "FRG_Hank"         # This is the sprite id of your skin in Sprites.xml
+  OtherSprite_Path: "FRG/Hank"     # The Path to the secondary Sprites.xml that you use to override other entities like lookouts, boosters, benches etc.
+  Mod: "FRG_Skinmod_Grouping"     # The dialog id of your skin. Useful if your mod has multiple skins in it.
+
+- SkinName: "FRG_Hank_NB"          # _NB is a special identifier that sets this skin as a no backpack skin. This affects sfx and changes you to this skin if you backpack gets disabled.
+  Player_List: false
+  Silhouette_List: false       
+  Character_ID: "FRG_Hank_no_backpack"
+  OtherSprite_Path: "FRG/Hank_no_backpack"

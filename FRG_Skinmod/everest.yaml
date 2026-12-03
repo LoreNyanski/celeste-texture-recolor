@@ -1,0 +1,7 @@
+- Name: FRG_Skinmod
+  Version: 1.0.0
+  Dependencies:
+  - Name: Everest
+    Version: 1.5720.0
+  - Name: SkinModHelperPlus
+    Version: 0.16.5
