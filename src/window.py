@@ -92,19 +92,6 @@ def display_images(root, images: List[Image.Image], color_map: ColorMap):
         label.grid(row=i, column=1)
 
 
-    # label.image = tk_img #you have to set image here as well other wise the garbage collector fucks you
-    
-    # label.grid(row=0, column=0)
-
-    # recolored_image = map_image(image, color_map)
-    # resized_image = recolored_image.resize((recolored_image.width * scale, recolored_image.height * scale), Image.Resampling.NEAREST) 
-    # tk_recolored_img = ImageTk.PhotoImage(resized_image)
-    # label = tk.Label(root, image=tk_recolored_img)
-    # label.image = tk_recolored_img #you have to set image here as well other wise the garbage collector fucks you
-    
-    # label.grid(row=0, column=1)
-
-
 if __name__ == "__main__":
     dict_ref = {}
     imgs = [
@@ -133,5 +120,5 @@ if __name__ == "__main__":
     a()    
     display_mapping(left_frame, dict_ref, a)
     
-
     root.mainloop()
+    print(color_map)
