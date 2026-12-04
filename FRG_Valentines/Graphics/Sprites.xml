@@ -3,12 +3,12 @@
 
           This xml file should only contain your custom character sprite.
           To reskin other entities alongside your skin put them in the
-          other Sprites.xmls located in "Graphics/FRG/default/Sprites.xml" and
-          "Graphics/FRG/default_no_backpack/Sprites.xml"
+          other Sprites.xmls located in "Graphics/FRG/{name}/Sprites.xml" and
+          "Graphics/FRG/{name}_no_backpack/Sprites.xml"
 
       //////////////////////////////////////////////////////////////////////////////////// -->
 <Sprites>
-  <FRG_default path="characters/FRG/default/" start="idle">
+  <FRG_base_settings path="characters/FRG/base_settings/" start="idle">
     <Origin x="16" y="32" />
 
     <Anim id="idle" path="idle" delay="0.1" goto="idle"/>
@@ -190,9 +190,9 @@
       <Frames path="unused/starMorph" hair="0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0|0,0"/>
       
     </Metadata>
-  </FRG_default>
+  </FRG_base_settings>
 
-  <FRG_default_no_backpack copy="FRG_default" path="characters/FRG/default_no_backpack/">
+  <FRG_base_settings_no_backpack copy="FRG_base_settings" path="characters/FRG/base_settings_no_backpack/">
     <Anim id="idleC" path="idleC" delay="0.11" goto="idle"/>
 
     <Metadata length="4" old="false">
@@ -200,17 +200,14 @@
       <Frames path="idleB" hair="0,-2|0,-2|0,-2|0,-2|0,-2|0,-2|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3"/>
       <Frames path="idleC" hair="0,-2|0,-1|0,-3|0,-2|0,-1|0,-3|0,-1|0,-3|0,-1|0,-2|0,-3|0,-1|0,-2|0,-2|0,-2"/>
     </Metadata>
-  </FRG_default_no_backpack>
+  </FRG_base_settings_no_backpack>
 
-  <FRG_Lore copy="FRG_default" path="characters/FRG/Lore/">
-  </FRG_Lore>
+  <FRG_default copy="FRG_base_settings" path="characters/FRG/default/"/>
+  <FRG_default_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/default_no_backpack/"/>
 
-  <FRG_Lore_no_backpack copy="FRG_default_no_backpack" path="characters/FRG/Lore_no_backpack/">
-  </FRG_Lore_no_backpack>
+  <FRG_Lore copy="FRG_base_settings" path="characters/FRG/Lore/"/>
+  <FRG_Lore_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/Lore_no_backpack/"/>
 
-  <FRG_Hank copy="FRG_default" path="characters/FRG/Hank/">
-  </FRG_Hank>
-
-  <FRG_Hank_no_backpack copy="FRG_default_no_backpack" path="characters/FRG/Hank_no_backpack/">
-  </FRG_Hank_no_backpack>
+  <FRG_Hank copy="FRG_base_settings" path="characters/FRG/Hank/"/>
+  <FRG_Hank_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/Hank_no_backpack/"/>
 </Sprites>

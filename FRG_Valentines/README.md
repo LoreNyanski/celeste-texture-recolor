@@ -22,8 +22,8 @@ It should automatically download dependencies
     - Copy the default line and past to the end of the file.
     - Replace default with {name} in this line
 5. In Graphics\Sprites.xml:
-    - Copy the 2 divs called FRG_Lore and FRG_Lore_no_backpack and paste to the end of the file.
-    - Replace all instances of Lore in the freshly pasted divs with {name}
+    - Copy the 2 divs called FRG_default and FRG_default_no_backpack and paste.
+    - Replace all instances of default in the freshly pasted divs with {name}
 
 Now the skin should be selectable in game through Skin Mod Helper under the category FRG under as {name}.
 All that is left is to replace every single sprite in the Atlases\Gameplay folder with your new character's sprites.
