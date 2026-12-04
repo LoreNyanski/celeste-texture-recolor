@@ -1,6 +1,6 @@
 ## Guide for adding the mod to Celeste
 
-1. Copy the entire FRG_Skinmod folder to Steam\steamapps\common\Celeste\Mods
+1. Copy the entire FRG_Valentines folder to Steam\steamapps\common\Celeste\Mods
 2. Launch through Everest (or Olympus or whatever its called)
 
 It should automatically download dependencies
