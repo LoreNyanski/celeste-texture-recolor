@@ -1,29 +1,22 @@
-## Guide for adding the mod to Celeste
+Hi! Thanks for downloading FRG_Valentines (v1.0.0) :>
 
-1. Copy the entire FRG_Valentines folder to Steam\steamapps\common\Celeste\Mods
-2. Launch through Everest (or Olympus or whatever its called)
+If you downloaded this mod, you must be alone on valentines day. Good, this means you can speedrun celeste with your friends who are also alone :D
 
-It should automatically download dependencies
+## Features
+FRG_Valentines is a mod that makes this speedrunning a little bit more personal by providing skins for the speedrunners participating in the Celeste race
 
+Current player skins supported:
+- Lore
+- Hank
 
-## Guide for adding a new player skin
+## Dependencies
+FRG_Valentines requires Everest and SkinModHelperPlus to work properly. Everest will be downloded while you are setting up Olympus (the Celeste mod launcher) and other dependencies will be downloaded automatically after trying to launch the modded game once.
 
-1. In Graphics\Atlases\Gameplay:
-    - Find all folders called default and default_no_backpack and create copies of them. 
-    - Rename the folders to the skin's name (default -> {name} | default_no_backpack -> {name}_no_backpack)
-2. In Graphics\FRG: 
-    - Create copies of the default and default_no_backpack folders.
-    - Rename these folders like last time.
-    - Inside both folders, open the Sprites.xml and replace all instances of default with {name}
-3. In SkinModeHelperConfig.yaml:
-    - Copy the default groups and paste to the end of the file.
-    - Replace all instances of default in the freshly pasted groups with {name}
-4. In Dialog\English.txt:
-    - Copy the default line and past to the end of the file.
-    - Replace default with {name} in this line
-5. In Graphics\Sprites.xml:
-    - Copy the 2 divs called FRG_default and FRG_default_no_backpack and paste.
-    - Replace all instances of default in the freshly pasted divs with {name}
+However if you want to download them yourself you can find them here:
+- [Everest](https://everestapi.github.io/)
+- [SkinModHelperPlus](https://gamebanana.com/mods/473796)
 
-Now the skin should be selectable in game through Skin Mod Helper under the category FRG under as {name}.
-All that is left is to replace every single sprite in the Atlases\Gameplay folder with your new character's sprites.
+---
+Thanks for reading and may the best speedrunner win
+
+~ Lore & Hank
