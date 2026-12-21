@@ -1,14 +1,11 @@
 from collections.abc import Callable
+from pathlib import Path
 from typing import List
 import tkinter as tk
 from PIL import Image, ImageTk
 from common import ColorMap
-from image import get_all_colors, map_image
+from image import get_all_colors, map_image, get_all_colors_in_dir, greedy_shitfuck
 import re
-
-root = tk.Tk()
-root.title("My App")
-root.geometry("800x600")
 
 
 def color_to_hex(color):
@@ -82,7 +79,7 @@ def int_upscale(image: Image.Image, factor: int = 1):
 
 
 def display_images(root, images: List[Image.Image], color_map: ColorMap):
-    scale = 3
+    scale = 5
 
     for i, image in enumerate(images):
         label = get_tk_image_label(root, int_upscale(image, scale))
@@ -93,16 +90,27 @@ def display_images(root, images: List[Image.Image], color_map: ColorMap):
 
 
 if __name__ == "__main__":
+    root = tk.Tk()
+    root.title("My App")
+    root.geometry("800x600")
+
+    # imgs = [
+    #     # Image.open(r"assets\frogeline_skinpack\Graphics\Atlases\Gameplay\characters\player_no_backpack\climb12.png"),
+    #     # Image.open(r"C:\Users\20241427\Documents\Celeste\celeste-texture-recolor\assets\frogeline_skinpack\Graphics\Atlases\Gameplay\characters\player_no_backpack\sitDown00.png"),
+    #     # Image.open(r"assets\vanillaplus_047dc\Graphics\Atlases\Gameplay\characters\player_no_backpack\death_h04.png")
+    # ]
     dict_ref = {}
-    imgs = [
-        Image.open(r"assets\vanillaplus_047dc\Graphics\Atlases\Gameplay\characters\player_no_backpack\sleep19.png"),
-        Image.open(r"assets\vanillaplus_047dc\Graphics\Atlases\Gameplay\characters\player_no_backpack\bubble.png"),
-        Image.open(r"assets\vanillaplus_047dc\Graphics\Atlases\Gameplay\characters\player_no_backpack\death_h04.png")
-    ]
-    for img in imgs:
-        colors = get_all_colors(img)
-        for k in colors:
-            dict_ref[k] = k
+    colors = get_all_colors_in_dir(Path(r".\assets\hank\Graphics\Atlases\Gameplay\characters\Hank\Hank"))
+    for color in colors:
+        dict_ref[color] = color
+
+    shitfuck = greedy_shitfuck(colors, Path(r".\assets\hank\Graphics\Atlases\Gameplay\characters\Hank\Hank"))
+
+    print(colors)
+    print(shitfuck)
+
+    if len(colors) == 0:
+        exit("fuck")
 
     container = tk.Frame(root)
     container.pack(fill=tk.BOTH, expand=True)
@@ -115,10 +123,13 @@ if __name__ == "__main__":
     right_frame.grid(row=0, column=1)
 
     def a():
-        display_images(right_frame, imgs, dict_ref)
+        display_images(right_frame, shitfuck.values(), dict_ref)
 
     a()    
     display_mapping(left_frame, dict_ref, a)
     
     root.mainloop()
     print(dict_ref)
+
+
+# {(4, 0, 0, 255): (4, 0, 0, 255), (172, 50, 50, 255): (212, 190, 175), (69, 40, 60, 255): (34, 29, 39), (135, 55, 36, 255): (37, 36, 47), (63, 63, 116, 255): (15, 30, 64), (91, 110, 225, 255): (53, 89, 143), (104, 161, 0, 255): (216, 169, 153), (90, 26, 26, 255): (147, 122, 102), (255, 255, 255, 255): (255, 255, 255, 255), (149, 191, 71, 255): (230, 189, 182), (215, 123, 186, 255): (215, 123, 186, 255)}

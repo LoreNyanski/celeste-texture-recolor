@@ -1,0 +1,3 @@
+SkinModHelper_Player__Hank_Hank= Hank
+SkinModHelper_Player__Hank_Hank__Description= Creator: Hank
+SkinModHelper_Grouping__Hank= Hank

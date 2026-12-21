@@ -40,6 +40,8 @@ def get_all_colors_in_dir(dir: Path) -> list[Color]:
             if not filename.lower().endswith(".png"): continue
                    
             with Image.open(Path(dirpath) / filename) as im:
+                if im.mode != "RGBA": continue
+
                 im_counts = im.getcolors()
                 for count, color in im_counts:
                     color_counts[color] += count
