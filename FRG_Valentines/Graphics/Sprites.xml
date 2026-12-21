@@ -205,9 +205,9 @@
   <FRG_default copy="FRG_base_settings" path="characters/FRG/default/"/>
   <FRG_default_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/default_no_backpack/"/>
 
-  <FRG_Lore copy="FRG_base_settings" path="characters/FRG/Lore/"/>
-  <FRG_Lore_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/Lore_no_backpack/"/>
-
   <FRG_Hank copy="FRG_base_settings" path="characters/FRG/Hank/"/>
   <FRG_Hank_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/Hank_no_backpack/"/>
+
+  <FRG_Lore copy="FRG_base_settings" path="characters/FRG/Lore/"/>
+  <FRG_Lore_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/Lore_no_backpack/"/>
 </Sprites>
