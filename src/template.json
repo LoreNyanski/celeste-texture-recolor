@@ -1,0 +1,23 @@
+{
+	"8000ffff" : "0DHAIR0",
+    "6600ccff" : "0DHAIR1",
+    "ff007fff" : "1DHAIR0",
+    "cc0066ff" : "1DHAIR1",
+	"00d4ffff" : "2DHAIR0",
+    "00aaccff" : "2DHAIR1",
+	"ff0000ff" : "FACE0", 
+	"cc0000ff" : "FACE1",
+	"990000ff" : "FACE2",
+	"ffaa00ff" : "JACKET0",
+	"cc8800ff" : "JACKET1",
+	"feff00ff" : "HANDS0",
+	"cccc00ff" : "HANDS1",
+	"01ff00ff" : "PANTS0",
+	"00cc00ff" : "PANTS1",
+	"009900ff" : "PANTS2",
+	"00ffa9ff" : "SHOE0",
+	"0055ffff" : "BACKPACK0",
+	"0044ccff" : "BACKPACK1",
+	"fe00ffff" : "BOTTLE0",
+	"cc00ccff" : "BOTTLE1"
+}
