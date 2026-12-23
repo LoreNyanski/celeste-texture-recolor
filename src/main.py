@@ -95,7 +95,7 @@ def create_output(src_dir: Path, out_dir: Path, template: Template, mapping: Pal
     change_all_hair_config(out_dir, mapping)
 
 if __name__ == "__main__":
-    PALETTE_NAME = "madeline"
+    PALETTE_NAME = "hank"
     TEMPLATE_DIR = Path("./template/sprites/")
     TEMPLATE_MAP_PATH = Path("./template/body_parts.json")
     PALETTE_PATH = Path(f"./palettes/{PALETTE_NAME}.json")
