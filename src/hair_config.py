@@ -1,0 +1,22 @@
+from pathlib import Path
+import os
+from common import Palette
+
+def change_hair_config(text: str, mapping: Palette) -> str:
+    '''returns a modified version of the HairConfig.yaml rawtext according to the mapping'''
+    text = text.replace("{0DHAIR0}", mapping["0DHAIR0"][0:6])
+    text = text.replace("{1DHAIR0}", mapping["1DHAIR0"][0:6])
+    text = text.replace("{2DHAIR0}", mapping["2DHAIR0"][0:6])
+    return text
+
+def change_all_hair_config(dir: Path, mapping: Palette):
+    '''in place finds and modifies the HairConfig.yaml file in the dir'''
+    for dirpath, dirnames, filenames in os.walk(dir):
+        for filename in filenames:
+            if not filename.lower() == "hairconfig.yaml": continue
+
+            path = Path(dirpath) / filename
+            text = path.read_text()
+            text = change_hair_config(text, mapping)
+            path.write_text(text)
+            print(f"Changed: {path}")

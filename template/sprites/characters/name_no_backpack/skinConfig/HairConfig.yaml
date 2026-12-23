@@ -17,17 +17,17 @@ HairAttrWithDashes:
   Length: 7
 
 - Dashes: 0
-  Color: "44B7FF"
+  Color: "{0DHAIR0}"
   Scale: 1, 0.4375
   Length: 4
 
 - Dashes: 1
-  Color: "AC3232"
+  Color: "{1DHAIR0}"
   Scale: 1, 0.4375
   Length: 4
 
 - Dashes: 2
-  Color: "FF6DEF"
+  Color: "{2DHAIR0}"
   Scale: 1, 0.4375
   Length: 5
 
