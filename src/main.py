@@ -98,7 +98,7 @@ if __name__ == "__main__":
     PALETTE_NAME = "madeline"
     TEMPLATE_DIR = Path("./template/sprites/")
     TEMPLATE_MAP_PATH = Path("./template/body_parts.json")
-    PALETTE_PATH = Path(f"./src/{PALETTE_NAME}.json")
+    PALETTE_PATH = Path(f"./palettes/{PALETTE_NAME}.json")
     OUT_DIR = Path(f"./out/{PALETTE_NAME}/")
 
     with open(TEMPLATE_MAP_PATH) as f:
