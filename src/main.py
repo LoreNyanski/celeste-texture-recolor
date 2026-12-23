@@ -4,7 +4,7 @@ import shutil
 import json
 
 from PIL import Image
-from typing import Tuple, Literal, Dict, get_args
+from typing import Tuple, Literal, Dict
 
 type BodyType = Literal["0DHAIR0", "0DHAIR1", "1DHAIR0", "1DHAIR1", "2DHAIR0", "2DHAIR1", "FACE0", "FACE1", "FACE2", "JACKET0", "JACKET1", "HANDS0", "HANDS1", "PANTS0", "PANTS1", "PANTS2", "SHOE0", "BACKPACK0", "BACKPACK1", "BOTTLE0", "BOTTLE1"]
 type Color = Tuple[int, int, int, int]
@@ -30,7 +30,7 @@ def calc_hair_secondary(hair_hex: Hex = None, hair_color: Color = None) -> Hex:
     g = int(hair_color[1] * mult)
     b = int(hair_color[2] * mult)
     a = hair_color[3]
-    return color_to_hex(r, g, b, a)
+    return color_to_hex((r, g, b, a))
 
 def map_image(img: Image.Image, template: Template, mapping: ColorMap) -> Image.Image:
     '''returns a modified version of a template image according to the mapping'''
@@ -106,4 +106,3 @@ if __name__ == "__main__":
         mapping: ColorMap = json.load(f)
 
     create_output(SRC_DIR, OUT_DIR, template, mapping)
-
