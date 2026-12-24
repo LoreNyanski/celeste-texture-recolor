@@ -16,7 +16,8 @@ def calc_hair_secondary(hair_hex: Hex) -> Hex:
 
 def validate_hex(string: str) -> Hex:
     '''makes sure the string is exactly length 8, uppercase and only has base16 digits'''
-    hex = f"{string:F<8}"[0:8].upper()
+    if not (len(string) == 6 or len(string) == 8): raise ValueError("bad length hex code grrrr")
+    hex = f"{string:F<8}".upper()
     if not set(hex) <= set("0123456789ABCDEF"): raise ValueError("bad hex code grrrr")
     return hex
 

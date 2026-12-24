@@ -12,3 +12,8 @@ def color_to_hex(color: Color) -> Hex:
 
 def hex_to_color(hex: Hex) -> Color:
     return tuple(int(hex[i:i+2], 16) for i in (0,2,4,6))
+
+def get_contrasting_color(color: Color) -> Color:
+    lum = (color[0] + color[1] + color[2]) / 255 / 3
+    lum = 255 if lum < 0.5 else 0
+    return (lum, lum, lum, 255)

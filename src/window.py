@@ -1,29 +1,16 @@
 from collections.abc import Callable
+import json
 from pathlib import Path
 from typing import List
 import tkinter as tk
 from PIL import Image, ImageTk
-from common import ColorMap
-from image import get_all_colors, map_image, get_all_colors_in_dir, greedy_shitfuck
-import re
 
+from mapping import map_image
+from common import ColorMap, Palette, Template, color_to_hex, hex_to_color, get_contrasting_color
+from validation import validate_hex
+from main import TEMPLATE_PATH, read_template
 
-def color_to_hex(color):
-    return '#{:02x}{:02x}{:02x}'.format(*color)
-
-def hex_to_color(hex: str):
-    if re.search("[0-9ABCDEFabcdef]{6}", hex) == None:
-        return None
-    a = [int(hex[2 * i:2 * i + 2], 16) for i in range(len(hex) // 2)]
-    return (a[0], a[1], a[2])
-
-def get_contrasting_color(color):
-    lum = (color[0] + color[1] + color[2]) / 255 / 3
-    lum = 255 if lum < 0.5 else 0
-    return (lum, lum, lum)
-
-
-def display_mapping(root, color_map: ColorMap, on_map_change: Callable[[ColorMap], None] = None) -> None:
+def display_mapping(root, color_map: ColorMap, on_map_change: Callable[[], None] = None) -> None:
     """
     Creates 
     Modifies `color_map` by reference on user change.
@@ -32,31 +19,33 @@ def display_mapping(root, color_map: ColorMap, on_map_change: Callable[[ColorMap
     for i, key in enumerate(color_map.keys()):
         entry_value = tk.StringVar()
 
-        label = tk.Label(root, text=color_to_hex(key))
+        label = tk.Label(root, text="#" + color_to_hex(key))
         entry = tk.Entry(root, textvariable=entry_value, validate="focusout")
 
         def on_change(value=entry_value, key=key, entry=entry):
-            color = hex_to_color(value.get())
-
-            if color is None:
+            try:
+                hex = validate_hex(value.get())
+            except ValueError:
                 return True
+
+            color = hex_to_color(hex)
 
             color_map[key] = color
             entry.configure(
-                background=color_to_hex(color_map[key]), 
-                foreground=color_to_hex(get_contrasting_color(color_map[key]))
+                background="#" + color_to_hex(color_map[key])[0:6], 
+                foreground="#" + color_to_hex(get_contrasting_color(color_map[key]))[0:6]
             )
 
             if on_map_change is not None: on_map_change()
             return True
 
         label.configure(
-            background=color_to_hex(key), 
-            foreground=color_to_hex(get_contrasting_color(key))
+            background="#" + color_to_hex(key)[0:6], 
+            foreground="#" + color_to_hex(get_contrasting_color(key))[0:6]
         )
         entry.configure(
-            background=color_to_hex(color_map[key]), 
-            foreground=color_to_hex(get_contrasting_color(color_map[key])), 
+            background="#" + color_to_hex(color_map[key])[0:6], 
+            foreground="#" + color_to_hex(get_contrasting_color(color_map[key]))[0:6], 
             validatecommand=on_change
         )
 
@@ -88,29 +77,30 @@ def display_images(root, images: List[Image.Image], color_map: ColorMap):
         label = get_tk_image_label(root, int_upscale(map_image(image, color_map), scale))
         label.grid(row=i, column=1)
 
+def color_map_to_palette(color_map: ColorMap, template: Template) -> Palette:
+    return {template[color_to_hex(key)] : color_to_hex(value) for key, value in color_map.items()}
+
+def save_palette(palette: Palette, out_dir: str, name: str):
+    path = Path(out_dir) / f"{name}.json"
+    with open(path, "w") as f:
+        json.dump(palette, f, indent=4)
 
 if __name__ == "__main__":
     root = tk.Tk()
     root.title("My App")
     root.geometry("800x600")
 
-    # imgs = [
-    #     # Image.open(r"assets\frogeline_skinpack\Graphics\Atlases\Gameplay\characters\player_no_backpack\climb12.png"),
-    #     # Image.open(r"C:\Users\20241427\Documents\Celeste\celeste-texture-recolor\assets\frogeline_skinpack\Graphics\Atlases\Gameplay\characters\player_no_backpack\sitDown00.png"),
-    #     # Image.open(r"assets\vanillaplus_047dc\Graphics\Atlases\Gameplay\characters\player_no_backpack\death_h04.png")
-    # ]
-    dict_ref = {}
-    colors = get_all_colors_in_dir(Path(r".\assets\hank\Graphics\Atlases\Gameplay\characters\Hank\Hank"))
-    for color in colors:
-        dict_ref[color] = color
+    template = read_template(TEMPLATE_PATH)
+    color_map_ref: ColorMap = {hex_to_color(key) : hex_to_color(key) for key in template.keys()}
 
-    shitfuck = greedy_shitfuck(colors, Path(r".\assets\hank\Graphics\Atlases\Gameplay\characters\Hank\Hank"))
-
-    print(colors)
-    print(shitfuck)
-
-    if len(colors) == 0:
-        exit("fuck")
+    imgs = [
+        Image.open("./template/sprites/characters/name/idle00.png"),
+        Image.open("./template/sprites/characters/name/jumpFast00.png"),
+        Image.open("./template/sprites/characters/name/launchRecover06.png"),
+        Image.open("./template/sprites/characters/name/spin12.png"),
+        Image.open("./template/sprites/characters/name/walk_carry_theo07.png")
+    ]
+    # get images
 
     container = tk.Frame(root)
     container.pack(fill=tk.BOTH, expand=True)
@@ -123,13 +113,14 @@ if __name__ == "__main__":
     right_frame.grid(row=0, column=1)
 
     def a():
-        display_images(right_frame, shitfuck.values(), dict_ref)
+        display_images(right_frame, imgs, color_map_ref)
 
     a()    
-    display_mapping(left_frame, dict_ref, a)
+    display_mapping(left_frame, color_map_ref, a)
     
     root.mainloop()
-    print(dict_ref)
+    print(color_map_ref)
+    save_palette(color_map_to_palette(color_map_ref, template), "./palettes/", "rename_me")
 
 
 # {(4, 0, 0, 255): (4, 0, 0, 255), (172, 50, 50, 255): (212, 190, 175), (69, 40, 60, 255): (34, 29, 39), (135, 55, 36, 255): (37, 36, 47), (63, 63, 116, 255): (15, 30, 64), (91, 110, 225, 255): (53, 89, 143), (104, 161, 0, 255): (216, 169, 153), (90, 26, 26, 255): (147, 122, 102), (255, 255, 255, 255): (255, 255, 255, 255), (149, 191, 71, 255): (230, 189, 182), (215, 123, 186, 255): (215, 123, 186, 255)}
