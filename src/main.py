@@ -7,7 +7,7 @@ from mapping import map_all_images
 from hair_config import change_all_hair_config
 from validation import validate_palette, validate_template, validate_hair_secondaries
 
-PALETTE_NAME = "hank"
+PALETTE_NAME = "rename_me"
 SPRITES_DIR = Path("./template/sprites/")
 TEMPLATE_PATH = Path("./template/body_parts.json")
 PALETTE_PATH = Path(f"./palettes/{PALETTE_NAME}.json")
