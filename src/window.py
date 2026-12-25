@@ -94,11 +94,11 @@ if __name__ == "__main__":
     color_map_ref: ColorMap = {hex_to_color(key) : hex_to_color(key) for key in template.keys()}
 
     imgs = [
-        Image.open("./template/sprites/characters/name/idle00.png"),
-        Image.open("./template/sprites/characters/name/jumpFast00.png"),
-        Image.open("./template/sprites/characters/name/launchRecover06.png"),
-        Image.open("./template/sprites/characters/name/spin12.png"),
-        Image.open("./template/sprites/characters/name/walk_carry_theo07.png")
+        Image.open("./template/sprites/characters/{name}/idle00.png"),
+        Image.open("./template/sprites/characters/{name}/jumpFast00.png"),
+        Image.open("./template/sprites/characters/{name}/launchRecover06.png"),
+        Image.open("./template/sprites/characters/{name}/spin12.png"),
+        Image.open("./template/sprites/characters/{name}/walk_carry_theo07.png")
     ]
     # get images
 
