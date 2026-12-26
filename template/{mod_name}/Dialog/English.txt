@@ -1,0 +1,2 @@
+SkinModHelper_Grouping__{group_name}= {group_name}
+SkinModHelper_Player__{group_name}_{skin_name}= {skin_name}
