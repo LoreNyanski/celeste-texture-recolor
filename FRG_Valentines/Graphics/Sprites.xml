@@ -192,22 +192,34 @@
     </Metadata>
   </FRG_base_settings>
 
-  <FRG_base_settings_no_backpack copy="FRG_base_settings" path="characters/FRG/base_settings_no_backpack/">
+  <FRG_default copy="FRG_base_settings" path="characters/FRG/default/"/>
+  <FRG_default_no_backpack copy="FRG_base_settings" path="characters/FRG/default_no_backpack/">
     <Anim id="idleC" path="idleC" delay="0.11" goto="idle"/>
-
     <Metadata length="4" old="false">
       <Frames path="idleA" hair="0,-2|0,-2|0,-2|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-2"/>
       <Frames path="idleB" hair="0,-2|0,-2|0,-2|0,-2|0,-2|0,-2|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3"/>
       <Frames path="idleC" hair="0,-2|0,-1|0,-3|0,-2|0,-1|0,-3|0,-1|0,-3|0,-1|0,-2|0,-3|0,-1|0,-2|0,-2|0,-2"/>
     </Metadata>
-  </FRG_base_settings_no_backpack>
-
-  <FRG_default copy="FRG_base_settings" path="characters/FRG/default/"/>
-  <FRG_default_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/default_no_backpack/"/>
+  </FRG_default_no_backpack>
 
   <FRG_Hank copy="FRG_base_settings" path="characters/FRG/Hank/"/>
-  <FRG_Hank_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/Hank_no_backpack/"/>
+  <FRG_Hank_no_backpack copy="FRG_base_settings" path="characters/FRG/Hank_no_backpack/">
+    <Anim id="idleC" path="idleC" delay="0.11" goto="idle"/>
+    <Metadata length="4" old="false">
+      <Frames path="idleA" hair="0,-2|0,-2|0,-2|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-2"/>
+      <Frames path="idleB" hair="0,-2|0,-2|0,-2|0,-2|0,-2|0,-2|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3"/>
+      <Frames path="idleC" hair="0,-2|0,-1|0,-3|0,-2|0,-1|0,-3|0,-1|0,-3|0,-1|0,-2|0,-3|0,-1|0,-2|0,-2|0,-2"/>
+    </Metadata>
+  </FRG_Hank_no_backpack>
 
   <FRG_Lore copy="FRG_base_settings" path="characters/FRG/Lore/"/>
-  <FRG_Lore_no_backpack copy="FRG_base_settings_no_backpack" path="characters/FRG/Lore_no_backpack/"/>
+  <FRG_Lore_no_backpack copy="FRG_base_settings" path="characters/FRG/Lore_no_backpack/">
+    <Anim id="idleC" path="idleC" delay="0.11" goto="idle"/>
+    <Metadata length="4" old="false">
+      <Frames path="idleA" hair="0,-2|0,-2|0,-2|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-2"/>
+      <Frames path="idleB" hair="0,-2|0,-2|0,-2|0,-2|0,-2|0,-2|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3"/>
+      <Frames path="idleC" hair="0,-2|0,-1|0,-3|0,-2|0,-1|0,-3|0,-1|0,-3|0,-1|0,-2|0,-3|0,-1|0,-2|0,-2|0,-2"/>
+    </Metadata>
+  </FRG_Lore_no_backpack>
+
 </Sprites>
