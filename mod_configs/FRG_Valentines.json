@@ -1,0 +1,125 @@
+{
+    "mod_name": "FRG_Valentines",
+    "groups": [
+        {
+            "group_name" : "frg",
+            "group_display" : "FRG",
+            "skins" : [
+                {
+                    "skin_name":"lore",
+                    "skin_display":"Lore",
+                    "palette":{
+                        "0DHAIR0": "0021CBFF",
+                        "0DHAIR1": "000056FF",
+                        "1DHAIR0": "7B6054FF",
+                        "1DHAIR1": "68544EFF",
+                        "2DHAIR0": "FBE7A1FF",
+                        "2DHAIR1": "F7CC8FFF",
+                        "FACE0": "EEC39AFF",
+                        "FACE1": "D9A066FF",
+                        "FACE2": "C28D59FF",
+                        "JACKET0": "000000FF",
+                        "JACKET1": "000000FF",
+                        "HANDS0": "EEC39AFF",
+                        "HANDS1": "D9A066FF",
+                        "PANTS0": "7B7B7BFF",
+                        "PANTS1": "313345FF",
+                        "PANTS2": "1A224AFF",
+                        "SHOE0": "7B7B7BFF",
+                        "BACKPACK0": "323232FF",
+                        "BACKPACK1": "121212FF",
+                        "BOTTLE0": "AAA9ADFF",
+                        "BOTTLE1": "807F82FF"
+                    }
+                },
+                {
+                    "skin_name":"hank",
+                    "skin_display":"Hank",
+                    "palette":{
+                        "0DHAIR0" : "44B7FF",
+                        "0DHAIR1" : "236086",
+                        "1DHAIR0" : "a38a77",
+                        "1DHAIR1" : "5A1A1A",    
+                        "2DHAIR0" : "FF6DEF",
+                        "2DHAIR1" : "86397D",
+                        "FACE0" : "EEC39A", 
+                        "FACE1" : "D9A066",
+                        "FACE2" : "212121",
+                        "JACKET0" : "558B2F",
+                        "JACKET1" : "33691E",
+                        "HANDS0" : "EEC39A",
+                        "HANDS1" : "D9A066",
+                        "PANTS0" : "37474F",
+                        "PANTS1" : "212121",
+                        "PANTS2" : "37474F",
+                        "SHOE0" : "D9A066",
+                        "BACKPACK0" : "FFC107",
+                        "BACKPACK1" : "F57F17",
+                        "BOTTLE0" : "795548",
+                        "BOTTLE1" : "4E342E"
+                    }
+                }
+            ]
+        },
+        {
+            "group_name" : "the_goat",
+            "group_display" : "The GOAT",
+            "skins" : [
+                {
+                    "skin_name":"goat",
+                    "skin_display":"Goat",
+                    "palette":{
+                        "0DHAIR0" : "FFFFFF",
+                        "0DHAIR1" : "FFFFFF",
+                        "1DHAIR0" : "FFFFFF",
+                        "1DHAIR1" : "FFFFFF",    
+                        "2DHAIR0" : "FFFFFF",
+                        "2DHAIR1" : "FFFFFF",
+                        "FACE0" : "FFFFFF", 
+                        "FACE1" : "FFFFFF",
+                        "FACE2" : "FFFFFF",
+                        "JACKET0" : "FFFFFF",
+                        "JACKET1" : "FFFFFF",
+                        "HANDS0" : "FFFFFF",
+                        "HANDS1" : "FFFFFF",
+                        "PANTS0" : "FFFFFF",
+                        "PANTS1" : "FFFFFF",
+                        "PANTS2" : "FFFFFF",
+                        "SHOE0" : "FFFFFF",
+                        "BACKPACK0" : "FFC107",
+                        "BACKPACK1" : "F57F17",
+                        "BOTTLE0" : "795548",
+                        "BOTTLE1" : "4E342E"
+                    }
+                },
+                {
+                    "skin_name":"lebron_james",
+                    "skin_display":"Lebron Jhames",
+                    "palette":{
+                        "0DHAIR0" : "000000",
+                        "0DHAIR1" : "000000",
+                        "1DHAIR0" : "000000",
+                        "1DHAIR1" : "000000",    
+                        "2DHAIR0" : "000000",
+                        "2DHAIR1" : "000000",
+                        "FACE0" : "000000", 
+                        "FACE1" : "000000",
+                        "FACE2" : "000000",
+                        "JACKET0" : "000000",
+                        "JACKET1" : "000000",
+                        "HANDS0" : "000000",
+                        "HANDS1" : "000000",
+                        "PANTS0" : "000000",
+                        "PANTS1" : "000000",
+                        "PANTS2" : "000000",
+                        "SHOE0" : "000000",
+                        "BACKPACK0" : "FFC107",
+                        "BACKPACK1" : "F57F17",
+                        "BOTTLE0" : "795548",
+                        "BOTTLE1" : "4E342E"
+                    }
+                }
+            ]
+        }
+    ]
+}

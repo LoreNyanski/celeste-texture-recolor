@@ -1,50 +1,177 @@
-import os
-from pathlib import Path
-import shutil
 import json
-from common import hex_to_color
-from common import Template, Palette, ColorMap
-from mapping import map_all_images
+from pathlib import Path
+from shutil import copytree, rmtree
+
+from common import ColorMap, ModConfig, hex_to_color
 from hair_config import change_all_hair_config
-from validation import validate_palette, validate_template, validate_hair_secondaries
+from mapping import map_all_images
+from validation import validate_mod_config, validate_template
 
-PALETTE_NAME = "Hank"
-SPRITES_DIR = Path("./template/sprites/")
-TEMPLATE_PATH = Path("./template/body_parts.json")
-PALETTE_PATH = Path(f"./palettes/{PALETTE_NAME}.json")
-OUT_DIR = Path(f"./out/{PALETTE_NAME}/")
+PROJECT_DIR = Path(__file__).parent.parent
 
-def run(src_dir: Path, out_dir: Path, template: Template, palette: Palette):
-    mapping: ColorMap = {hex_to_color(key) : hex_to_color(palette[body_part])
-                        for key, body_part in template.items()}
-    create_template_copy(src_dir, out_dir)
-    map_all_images(out_dir, mapping)
-    change_all_hair_config(out_dir, palette)
+TEMPLATE_DIR = PROJECT_DIR / "template"
+OUT_DIR = PROJECT_DIR / "out"
+MOD_CONFIG_DIR = PROJECT_DIR / "mod_configs"
+TEMP_DIR = PROJECT_DIR / ".temp"
 
-def create_template_copy(src_dir: Path, out_dir: Path): # TODO make this into a pure function, i couldn't be arsed at the time of writing
-    if out_dir.exists(): shutil.rmtree(out_dir)
-    shutil.copytree(src_dir, out_dir)
-    for dirpath, dirnames, filenames in os.walk(out_dir, topdown=False):
-        for dirname in dirnames:
-            if "{name}" not in dirname:
-                continue
-            old_dir = os.path.join(dirpath, dirname)
-            new_dir = os.path.join(dirpath, dirname.replace("{name}", PALETTE_NAME))
-            os.rename(old_dir, new_dir)
+TEMPLATE_ENGLISH_TXT_PATH = TEMPLATE_DIR / "Dialog" / "English.txt"
+TEMPLATE_GRAPHICS_DIR = TEMPLATE_DIR / "Graphics"
+TEMPLATE_SPRITES_XML_PATH = TEMPLATE_DIR / "Graphics" / "Sprites.xml"
+TEMPLATE_EVEREST_YAML_PATH = TEMPLATE_DIR / "everest.yaml"
+TEMPLATE_SKIN_MOD_HELPER_CONFIG_PATH = TEMPLATE_DIR / "SkinModHelperConfig.yaml"
+TEMPLATE_PALETTE_JSON = TEMPLATE_DIR / "template_palette.json"
 
-def read_template(template_path: Path) -> Template:
-    with open(template_path) as f:
-        template = validate_template(json.load(f))
-    return template
+def create_english_txt(out_dir: Path, mod: ModConfig):
+    '''
+Creates an English.txt file in out_dir/Dialog based on the mod given.
 
-def read_palette(palette_path: Path) -> Palette:
-    with open(palette_path) as f:
-        palette = validate_palette(json.load(f))
-        palette = validate_hair_secondaries(palette)
-    return palette
+English.txt contains all the skin's display names.
+    '''
+    template = TEMPLATE_ENGLISH_TXT_PATH.read_text(encoding="utf-8")
+    group_template, skin_template = template.split("\n")
 
+    lines = []
+    for group in mod["groups"]:
+        lines.append(group_template.format(group_name = group["group_name"], group_display = group["group_display"]))
+        for skin in group["skins"]:
+            lines.append(skin_template.format(group_name = group["group_name"], skin_name = skin["skin_name"], skin_display = skin["skin_display"]))
+    out = "\n".join(lines)
+
+    out_path = out_dir / "Dialog" / "English.txt"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(out, encoding="utf-8")
+
+
+def create_skins(out_dir: Path, mod: ModConfig):
+    '''
+Copies the contents of the template Graphics folder to out_dir/Graphics, then does the following:
+- in each Sprites.xml, substitutes names
+- in each HairConfig.yaml substitutes the hair colors
+- recolors each sprite according to the palette
+    '''    
+    # get relevant stuff from template
+    template_txt = TEMPLATE_PALETTE_JSON.read_text(encoding="utf-8")
+    template = validate_template(json.loads(template_txt))
+
+    for group in mod["groups"]:
+        for skin in group["skins"]:
+            # create the colormap
+            palette = skin["palette"]
+            mapping: ColorMap = {hex_to_color(key) : hex_to_color(palette[body_part])
+                                for key, body_part in template.items()}
+            
+            # copy the template to temp
+            if TEMP_DIR.exists(): rmtree(TEMP_DIR)
+            copytree(TEMPLATE_GRAPHICS_DIR, TEMP_DIR, dirs_exist_ok=True)
+
+            # remove root sprites.xml
+            sprites_xml = TEMP_DIR / "Sprites.xml"
+            sprites_xml.unlink(missing_ok=True)
+
+            for root, dirnames, filenames in TEMP_DIR.walk(top_down=False):
+                # rename the dirs
+                for dirname in dirnames:
+                    newname = dirname.format(group_name = group["group_name"], skin_name = skin["skin_name"])
+                    if dirname == newname: continue
+                    old_dir = root / dirname
+                    new_dir = root / newname
+                    old_dir.rename(new_dir)
+                # substitute in all sprites.xml
+                for filename in filenames:
+                    if not filename == "Sprites.xml": continue
+                    file_path = root / filename
+                    sprites_template = file_path.read_text("utf-8")
+                    out = sprites_template.format(skin_name = skin["skin_name"], group_name = group["group_name"])
+                    file_path.write_text(out, encoding="utf-8")
+
+            # do operations on files
+            map_all_images(TEMP_DIR, mapping)
+            change_all_hair_config(TEMP_DIR, palette)
+
+            # copy temp to the out folder
+            out_path = out_dir / "Graphics"
+            copytree(TEMP_DIR, out_path, dirs_exist_ok=True)
+            if TEMP_DIR.exists(): rmtree(TEMP_DIR)
+
+def create_sprites_xml(out_dir: Path, mod: ModConfig):
+    '''
+Creates a Sprites.xml file in out_dir/Graphics based on the mod given.
+
+Sprites.xml contains the animation settings for every skin in the mod.
+    '''
+    template = TEMPLATE_SPRITES_XML_PATH.read_text(encoding="utf-8")
+    beginning, rest = template.split("</_base_settings>")
+    beginning = beginning + "</_base_settings>"
+    skin_template, end = rest.split("</{group_name}_{skin_name}_no_backpack>")
+    skin_template = skin_template + "</{group_name}_{skin_name}_no_backpack>"
+
+    sections = []
+    for group in mod["groups"]:
+        for skin in group["skins"]:
+            sections.append(skin_template.format(skin_name = skin["skin_name"], group_name = group["group_name"]))
+    out = beginning + "\n\n".join(sections) + end
+
+    out_path = out_dir / "Graphics" / "Sprites.xml"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(out, encoding="utf-8")
+
+def create_everest_yaml(out_dir: Path, mod: ModConfig):
+    '''
+Creates an everest.yaml file in out_dir based on the mod given.
+
+everest.yaml contatins the dependencies and display name of the mod.
+    '''
+    template = TEMPLATE_EVEREST_YAML_PATH.read_text(encoding="utf-8")
+
+    out = template.format(mod_name = mod["mod_name"])
+
+    out_path = out_dir / "everest.yaml"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(out, encoding="utf-8")
+
+def create_skin_mod_helper_config_yaml(out_dir: Path, mod: ModConfig):
+    '''
+Creates a SkinModHelperConfig.yaml file in out_dir based on the mod given.
+
+SkinModHelperConfig contains the skinmodhelperplus specific settings like
+the location of the skin's sprites, which group a skin belongs in etc.
+    '''
+    template = TEMPLATE_SKIN_MOD_HELPER_CONFIG_PATH.read_text(encoding="utf-8")
+
+    sections = []
+    for group in mod["groups"]:
+        for skin in group["skins"]:
+            sections.append(template.format(skin_name = skin["skin_name"], group_name = group["group_name"]))
+    out = "\n\n".join(sections)
+
+    out_path = out_dir / "SkinModHelperConfig.yaml"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(out, encoding="utf-8")
+
+
+
+def run(out_dir: Path, mod: ModConfig):
+    '''
+Creates the entire mod folder in out_dir based on the mod given.
+
+This folder can be then copied into the celeste mod folder and ran 1 to 1.
+    '''
+    mod_dir = out_dir / mod["mod_name"]
+    if mod_dir.exists(): rmtree(mod_dir)
+    mod_dir.mkdir(parents=True, exist_ok=True)
+
+    create_english_txt(mod_dir, mod)
+    create_skins(mod_dir, mod)
+    create_sprites_xml(mod_dir, mod)
+    create_everest_yaml(mod_dir, mod)
+    create_skin_mod_helper_config_yaml(mod_dir, mod)
+
+# TODO: replace this with proper run parameters
 if __name__ == "__main__":
-    template = read_template(TEMPLATE_PATH)
-    palette = read_palette(PALETTE_PATH)
+    MOD_CONFIG_NAME = "FRG_Valentines.json"
+    MOD_CONFIG_PATH = MOD_CONFIG_DIR / MOD_CONFIG_NAME
+    
+    dic = json.loads(MOD_CONFIG_PATH.read_text(encoding="utf-8"))
+    mod = validate_mod_config(dic)
 
-    run(SPRITES_DIR, OUT_DIR, template, palette)
+    run(OUT_DIR, mod)

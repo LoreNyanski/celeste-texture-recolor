@@ -16,7 +16,7 @@ def change_all_hair_config(dir: Path, mapping: Palette):
             if not filename.lower() == "hairconfig.yaml": continue
 
             path = Path(dirpath) / filename
-            text = path.read_text()
+            text = path.read_text(encoding="utf-8")
             text = change_hair_config(text, mapping)
-            path.write_text(text)
+            path.write_text(text, encoding="utf-8")
             print(f"Changed: {path}")

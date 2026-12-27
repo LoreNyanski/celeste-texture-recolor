@@ -5,10 +5,10 @@ from typing import List
 import tkinter as tk
 from PIL import Image, ImageTk
 
+from main import TEMPLATE_PALETTE_JSON, TEMPLATE_GRAPHICS_DIR
 from mapping import map_image
 from common import ColorMap, Palette, Template, color_to_hex, hex_to_color, get_contrasting_color
-from validation import validate_hex
-from main import TEMPLATE_PATH, read_template
+from validation import validate_hex, validate_template
 
 def display_mapping(root, color_map: ColorMap, on_map_change: Callable[[], None] = None) -> None:
     """
@@ -90,17 +90,18 @@ if __name__ == "__main__":
     root.title("My App")
     root.geometry("800x600")
 
-    template = read_template(TEMPLATE_PATH)
+    template_txt = TEMPLATE_PALETTE_JSON.read_text(encoding="utf-8")
+    template = validate_template(json.loads(template_txt))
     color_map_ref: ColorMap = {hex_to_color(key) : hex_to_color(key) for key in template.keys()}
 
+    img_dir = TEMPLATE_GRAPHICS_DIR / "Atlases" / "Gameplay" / "characters" / "{group_name}" / "{skin_name}"
     imgs = [
-        Image.open("./template/sprites/characters/{name}/idle00.png"),
-        Image.open("./template/sprites/characters/{name}/jumpFast00.png"),
-        Image.open("./template/sprites/characters/{name}/launchRecover06.png"),
-        Image.open("./template/sprites/characters/{name}/spin12.png"),
-        Image.open("./template/sprites/characters/{name}/walk_carry_theo07.png")
+        Image.open(img_dir / "idle00.png"),
+        Image.open(img_dir / "jumpFast00.png"),
+        Image.open(img_dir / "launchRecover06.png"),
+        Image.open(img_dir / "spin12.png"),
+        Image.open(img_dir / "walk_carry_theo07.png")
     ]
-    # get images
 
     container = tk.Frame(root)
     container.pack(fill=tk.BOTH, expand=True)

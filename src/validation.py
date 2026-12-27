@@ -1,6 +1,6 @@
 from typing import get_args, Dict
 
-from common import Hex, BodyPart, Palette, Template
+from common import GroupConfig, Hex, BodyPart, ModConfig, Palette, SkinConfig, Template
 from common import hex_to_color, color_to_hex
 
 def calc_hair_secondary(hair_hex: Hex) -> Hex:
@@ -39,8 +39,22 @@ def validate_hair_secondaries(palette: Palette) -> Palette:
     return palette
 
 def validate_palette(dictionary: Dict) -> Palette:
-    '''makes sure the dictionary is a valid body part to hex mapping'''
-    return {validate_body_part(bp) : validate_hex(h) for bp, h in dictionary.items()}
+    palette = {validate_body_part(bp): validate_hex(h) for bp, h in dictionary.items()}
+    missing = set(get_args(BodyPart.__value__)) - palette.keys()
+    if missing: raise ValueError(f"palette is missing: {missing}")
+    return palette
+
+def validate_skin(d: Dict) -> SkinConfig:
+    palette = validate_hair_secondaries(validate_palette(d["palette"]))
+    return {"skin_name": d["skin_name"], "skin_display": d["skin_display"], "palette": palette}
+
+def validate_group(d: Dict) -> GroupConfig:
+    skins = [validate_skin(s) for s in d["skins"]]
+    return {"group_name": d["group_name"], "group_display": d["group_display"], "skins": skins}
+
+def validate_mod_config(d: Dict) -> ModConfig:
+    groups = [validate_group(g) for g in d["groups"]]
+    return {"mod_name": d["mod_name"], "groups": groups}
 
 def validate_template(dictionary: Dict) -> Template:
     '''makes sure the dictionary is a valid hex to body part mapping'''
