@@ -21,8 +21,8 @@ def get_contrasting_color(color: Color) -> Color:
 
 def copy_and_rename(src_dir: Path, out_dir: Path, mapping: dict[str, str]):
     '''
-Recursively copies the contents of the src_dir to out_dir, while replacing every key
-with its value in mappings.
+Recursively copies the entire directory tree rooted at src_dir.
+Replaces all occurances of key with value in directory and file names. 
     '''
     out_dir.mkdir(exist_ok=True)
     for filepath in src_dir.iterdir():
@@ -30,6 +30,13 @@ with its value in mappings.
         for key, value in mapping.items(): name = name.replace(key, value)
         if filepath.is_dir(): copy_and_rename(filepath, out_dir / name, mapping)
         else: filepath.copy(out_dir / name)
+
+def write_text(p: Path, txt: str):
+    '''
+Creates parent directories if missing then writes text to the specified path.
+    '''
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(txt, encoding="utf-8")
 
 class SkinConfig(TypedDict):
     skin_name: str
