@@ -6,7 +6,7 @@ import tkinter as tk
 from PIL import Image, ImageTk
 
 from main import TEMPLATE_PALETTE_JSON, TEMPLATE_GRAPHICS_DIR
-from mapping import map_image
+from recolor import recolor_image
 from common import ColorMap, Palette, Template, color_to_hex, hex_to_color, get_contrasting_color
 from validation import validate_hex, validate_template
 
@@ -74,7 +74,7 @@ def display_images(root, images: List[Image.Image], color_map: ColorMap):
         label = get_tk_image_label(root, int_upscale(image, scale))
         label.grid(row=i, column=0)
 
-        label = get_tk_image_label(root, int_upscale(map_image(image, color_map), scale))
+        label = get_tk_image_label(root, int_upscale(recolor_image(image, color_map), scale))
         label.grid(row=i, column=1)
 
 def color_map_to_palette(color_map: ColorMap, template: Template) -> Palette:

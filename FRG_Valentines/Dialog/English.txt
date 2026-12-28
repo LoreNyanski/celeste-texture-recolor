@@ -1,4 +1,0 @@
-SkinModHelper_Grouping__FRG= FRG
-SkinModHelper_Player__FRG_default= default
-SkinModHelper_Player__FRG_Hank= Hank
-SkinModHelper_Player__FRG_Lore= Lore

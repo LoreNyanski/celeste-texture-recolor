@@ -3,7 +3,8 @@
 
           This xml file should only contain your custom skin sprites.
           To reskin other entities alongside your skin put them in the
-          other Sprites.xmls located in "Graphics/{group_name}/{skin_name}/Sprites.xml" and
+          skin's personal Sprites.xmls. For example, {skin_name}'s Sprites.xmls
+          are located in "Graphics/{group_name}/{skin_name}/Sprites.xml" and
           "Graphics/{group_name}/{skin_name}_no_backpack/Sprites.xml"
 
       //////////////////////////////////////////////////////////////////////////////////// -->

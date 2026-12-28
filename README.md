@@ -1,37 +1,68 @@
 # celeste-texture-recolor
 what no bitches on valentines day does to a mf (we are alone)
 
+This readme will walk you through the process of making your own skinmod.
+
+## Setting up the venv
+
+This project uses python, thus you need to have a working python version and need to install dependencies. Make a virtual environment by running the following command
+
+```
+python -m venv .venv
+```
+
+then active it and install the dependencies using these commands
+
+```
+source .venv/bin/activate 
+# or source .venv/Scripts/activate.bat on windows
+
+pip install -r requirements.txt
+```
+
+Your venv should be sufficiently set up now. Make sure to activate the venv before running files.
+
+## Using the recolor tool to create palettes
+
+Run window.py. You will see 2 columns of colored text fields on the left (colormap), and 2 columns of sprites on the right (preview).
+
+For every color in the left column, you can enter a new color (in hex code) in the right column. The app will recolor every single occurance of the left color in the sprites to the right color. The moment you click away from the field, it should update the active palette. This will lead to the background color of the text field changing to match your hex code and the second column of sprites will now reflect your changes.
+
+Currently it is unecessary to put fields for the 2nd, 4th, and 6th colors as they will be recomputed at runtime anyways
+
+Once you are satisfied with your palette, just exit the window, and you will see a rename_me.json in the palettes directory. This is the palette for the skin you just made.
+
+## Creating the mod
+
+For now you have to manually build the ModConfig json. Use FRG_Valentines.json as an example/template and just fill in mod, group and skin names to your heart's content. Then, for each skin you want to make you must make a palette (see previous category) and put it in the skin's "palette" field.
+
+One you are done building the ModConfig json, open main.py and on line 183 change the variable to match your new modconfig's name. (im sorry, i was too lazy to set up proper running :pensive:)
+
+Lastly, run main.py. Each skin roughly takes 10 seconds to make, so this might take a bit depending on how many skins you are trying to make at once.
+
+If you are curious, the python script does the following:
+1. Create Dialog\English.txt:
+    - Copy the template lines for each group and skin.
+    - For each of those, formats the {group_name} and {skin_name} placeholders.
+2. Create Graphics\:
+    - Copies the entire template\Gameplay folder 
+    - Formats all directories named {group_name} and {skin_name}
+    - For each image in this directory, uses each skin's palette to recolor the sprites
+    - Formats the skin's HairConfig.yaml
+    - Formats the skin's Sprite.xml
+3. In Graphics\Sprites.xml:
+    - For each skin, copies the 2 template divs and formats them.
+4. Everest.yaml:
+    - Formats the {mod_name} placeholder.
+3. In SkinModeHelperConfig.yaml:
+    - For each skin, copies the 2 template groups and formats them.
+
+And there you go. Now you have your very own celeste skin-mod ready to be used.
+
 ## Adding the mod to Celeste
 
-1. Copy the entire FRG_Valentines folder to Steam\steamapps\common\Celeste\Mods
-2. Launch through Everest (or Olympus or whatever its called)
+1. Zip the mod folder you just made. This is OPTIONAL, it just makes the copying faster.
+2. Copy the entire folder/zip to Steam\steamapps\common\Celeste\Mods
+3. Launch through Everest (or Olympus or whatever its called)
 
 It should automatically download dependencies
-
-
-## Adding a new player skin
-
-1. In Graphics\Atlases\Gameplay:
-    - Find all folders called default and default_no_backpack and create copies of them. 
-    - Rename the folders to the skin's name (default -> {name} | default_no_backpack -> {name}_no_backpack).
-2. In Graphics\FRG: 
-    - Create copies of the default and default_no_backpack folders.
-    - Rename these folders like last time.
-    - Inside both folders, open the Sprites.xml and replace all instances of default with {name}.
-3. In SkinModeHelperConfig.yaml:
-    - Copy and paste the 2 default groups to the end of the file.
-    - Replace all instances of default with {name} in the freshly pasted groups.
-    - Make sure to set the "Player_List" variable to true. Otherwise your skin wont show up in game.
-4. In Dialog\English.txt:
-    - Copy and paste the default line to the end of the file.
-    - Replace both instances of default with {name} in the freshly pasted line.
-5. In Graphics\Sprites.xml:
-    - Copy and paste the 2 divs called FRG_default and FRG_default_no_backpack to just before </Sprites>.
-    - Replace all instances of default with {name} in the freshly pasted divs.
-
-Now the skin should be selectable in game through Skin Mod Helper under the category FRG as {name}.
-All that is left is to replace every single sprite in the Atlases\Gameplay folder with your new character's sprites.
-
-## Using the recolor tool
-
-WIP

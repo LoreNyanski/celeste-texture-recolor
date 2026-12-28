@@ -31,5 +31,5 @@ IdleWarmOptions:
 
 
 # The chance for an idle animation to play every time the idle animation loop finishes. 
-# The default value is 0.2=20%. This template makes it a lower 5% because vanilla 20% plays idle animations basically constantly.
-IdleAnimationChance: 0.05
+# The default value is 0.2=20%. This template makes it a lower 10% because vanilla 20% plays idle animations basically constantly.
+IdleAnimationChance: 0.1
