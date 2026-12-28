@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from shutil import copytree, rmtree
 
-from common import ColorMap, ModConfig, hex_to_color
+from common import ColorMap, GroupConfig, ModConfig, SkinConfig, hex_to_color
 from hair_config import change_all_hair_config
 from mapping import map_all_images
 from validation import validate_mod_config, validate_template
@@ -42,12 +42,35 @@ English.txt contains all the skin's display names.
     out_path.write_text(out, encoding="utf-8")
 
 
+def copy_and_rename(src_dir: Path, out_dir: Path, mapping: dict[str, str]):
+    '''
+Recursively copies the contents of the src_dir to out_dir, while replacing every key
+with its value in mappings.
+    '''
+    out_dir.mkdir(exist_ok=True)
+    for filepath in src_dir.iterdir():
+        name = filepath.name
+        for key, value in mapping.items(): name = name.replace(key, value)
+        if filepath.is_dir(): copy_and_rename(filepath, out_dir / name, mapping)
+        else: filepath.copy(out_dir / name)
+
+def change_all_sprites_xml(dir: Path, group: GroupConfig, skin: SkinConfig):
+    for root, dir_names, file_names in dir.walk():
+        for file_name in file_names:
+            if not file_name == "Sprites.xml": continue
+            file_path = root / file_name
+            sprites_template = file_path.read_text("utf-8")
+            out = sprites_template.format(skin_name = skin["skin_name"], group_name = group["group_name"])
+            file_path.write_text(out, encoding="utf-8")
+        
+
 def create_skins(out_dir: Path, mod: ModConfig):
     '''
 Copies the contents of the template Graphics folder to out_dir/Graphics, then does the following:
-- in each Sprites.xml, substitutes names
-- in each HairConfig.yaml substitutes the hair colors
-- recolors each sprite according to the palette
+- substitutes all folder names.
+- in each Sprites.xml, substitutes names.
+- in each HairConfig.yaml substitutes the hair colors.
+- recolors each sprite according to the palette.
     '''    
     # get relevant stuff from template
     template_txt = TEMPLATE_PALETTE_JSON.read_text(encoding="utf-8")
@@ -55,43 +78,30 @@ Copies the contents of the template Graphics folder to out_dir/Graphics, then do
 
     for group in mod["groups"]:
         for skin in group["skins"]:
+
             # create the colormap
             palette = skin["palette"]
-            mapping: ColorMap = {hex_to_color(key) : hex_to_color(palette[body_part])
+            color_map: ColorMap = {hex_to_color(key) : hex_to_color(palette[body_part])
                                 for key, body_part in template.items()}
             
             # copy the template to temp
             if TEMP_DIR.exists(): rmtree(TEMP_DIR)
-            copytree(TEMPLATE_GRAPHICS_DIR, TEMP_DIR, dirs_exist_ok=True)
+            name_map = {
+                "{skin_name}" : skin["skin_name"],
+                "{group_name}" : group["group_name"]
+            }
+            copy_and_rename(TEMPLATE_GRAPHICS_DIR, TEMP_DIR, name_map)
 
-            # remove root sprites.xml
-            sprites_xml = TEMP_DIR / "Sprites.xml"
-            sprites_xml.unlink(missing_ok=True)
-
-            for root, dirnames, filenames in TEMP_DIR.walk(top_down=False):
-                # rename the dirs
-                for dirname in dirnames:
-                    newname = dirname.format(group_name = group["group_name"], skin_name = skin["skin_name"])
-                    if dirname == newname: continue
-                    old_dir = root / dirname
-                    new_dir = root / newname
-                    old_dir.rename(new_dir)
-                # substitute in all sprites.xml
-                for filename in filenames:
-                    if not filename == "Sprites.xml": continue
-                    file_path = root / filename
-                    sprites_template = file_path.read_text("utf-8")
-                    out = sprites_template.format(skin_name = skin["skin_name"], group_name = group["group_name"])
-                    file_path.write_text(out, encoding="utf-8")
-
-            # do operations on files
-            map_all_images(TEMP_DIR, mapping)
+            # do modifications
+            (TEMP_DIR / "Sprites.xml").unlink(missing_ok=True)
+            map_all_images(TEMP_DIR, color_map)
             change_all_hair_config(TEMP_DIR, palette)
+            change_all_sprites_xml(TEMP_DIR, group, skin)
 
             # copy temp to the out folder
             out_path = out_dir / "Graphics"
             copytree(TEMP_DIR, out_path, dirs_exist_ok=True)
-            if TEMP_DIR.exists(): rmtree(TEMP_DIR)
+            rmtree(TEMP_DIR)
 
 def create_sprites_xml(out_dir: Path, mod: ModConfig):
     '''
