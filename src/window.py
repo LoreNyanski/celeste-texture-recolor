@@ -5,7 +5,7 @@ from typing import List
 import tkinter as tk
 from PIL import Image, ImageTk
 
-from main import TEMPLATE_PALETTE_JSON, TEMPLATE_GRAPHICS_DIR
+from export import TEMPLATE_GRAPHICS_DIR, TEMPLATE_PALETTE_JSON
 from recolor import recolor_image
 from common import ColorMap, Palette, Template, color_to_hex, hex_to_color, get_contrasting_color
 from validation import validate_hex, validate_template
@@ -122,6 +122,3 @@ if __name__ == "__main__":
     root.mainloop()
     print(color_map_ref)
     save_palette(color_map_to_palette(color_map_ref, template), "./palettes/", "rename_me")
-
-
-# {(4, 0, 0, 255): (4, 0, 0, 255), (172, 50, 50, 255): (212, 190, 175), (69, 40, 60, 255): (34, 29, 39), (135, 55, 36, 255): (37, 36, 47), (63, 63, 116, 255): (15, 30, 64), (91, 110, 225, 255): (53, 89, 143), (104, 161, 0, 255): (216, 169, 153), (90, 26, 26, 255): (147, 122, 102), (255, 255, 255, 255): (255, 255, 255, 255), (149, 191, 71, 255): (230, 189, 182), (215, 123, 186, 255): (215, 123, 186, 255)}

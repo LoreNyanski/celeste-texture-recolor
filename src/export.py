@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from shutil import copytree, rmtree
 
-from common import ColorMap, ModConfig, copy_and_rename, hex_to_color
+from common import ColorMap, ModConfig, copy_and_rename, hex_to_color, write_text
 from template_edits import change_all_hair_config, change_all_sprites_xml
 from recolor import recolor_all_images
 from validation import validate_template
@@ -36,8 +36,9 @@ English.txt contains all the skin's display names.
     out = "\n".join(lines)
 
     out_path = out_dir / "Dialog" / "English.txt"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(out, encoding="utf-8")
+    write_text(out_path, out)
+
+
 
 def create_skins(out_dir: Path, mod: ModConfig):
     '''
@@ -78,6 +79,8 @@ Copies the contents of the template Graphics folder to out_dir/Graphics, then do
             copytree(TEMP_DIR, out_path, dirs_exist_ok=True)
             rmtree(TEMP_DIR)
 
+
+
 def create_sprites_xml(out_dir: Path, mod: ModConfig):
     '''
 Creates a Sprites.xml file in out_dir/Graphics based on the mod given.
@@ -99,8 +102,9 @@ Sprites.xml contains the animation settings for every skin in the mod.
     out = beginning + "\n\n".join(sections) + end
 
     out_path = out_dir / "Graphics" / "Sprites.xml"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(out, encoding="utf-8")
+    write_text(out_path, out)
+
+
 
 def create_everest_yaml(out_dir: Path, mod: ModConfig):
     '''
@@ -113,8 +117,9 @@ everest.yaml contatins the dependencies and display name of the mod.
     out = template.format(mod_name = mod["mod_name"])
 
     out_path = out_dir / "everest.yaml"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(out, encoding="utf-8")
+    write_text(out_path, out)
+
+
 
 def create_skin_mod_helper_config_yaml(out_dir: Path, mod: ModConfig):
     '''
@@ -132,8 +137,7 @@ the location of the skin's sprites, which group a skin belongs in etc.
     out = "\n\n".join(sections)
 
     out_path = out_dir / "SkinModHelperConfig.yaml"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(out, encoding="utf-8")
+    write_text(out_path, out)
 
 
 
