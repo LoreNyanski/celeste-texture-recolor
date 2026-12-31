@@ -1,13 +1,18 @@
-export type InferredBodyPart = "0DHAIR1" | "1DHAIR1" | "2DHAIR1"
-export type ChosenBodyPart = "0DHAIR0" | "1DHAIR0" | "2DHAIR0" | "FACE0" | "FACE1" | "FACE2" | "JACKET0" | "JACKET1" | "HANDS0" | "HANDS1" | "PANTS0" | "PANTS1" | "PANTS2" | "SHOE0" | "BACKPACK0" | "BACKPACK1" | "BOTTLE0" | "BOTTLE1"
-export type BodyPart = InferredBodyPart | ChosenBodyPart
+import { cssColorToHex, intToRGBA } from "jimp"
+
+export type ChosenHairPart = "0DHAIR0" | "1DHAIR0" | "2DHAIR0"
+export type InferredHairPart = "0DHAIR1" | "1DHAIR1" | "2DHAIR1"
+export type ChosenBodyPart =  "FACE0" | "FACE1" | "FACE2" | "JACKET0" | "JACKET1" | "HANDS0" | "HANDS1" | "PANTS0" | "PANTS1" | "PANTS2" | "SHOE0" | "BACKPACK0" | "BACKPACK1" | "BOTTLE0" | "BOTTLE1"
+export type ChosenPart = ChosenHairPart | ChosenBodyPart
+export type Part = ChosenPart | InferredHairPart
 
 export type HexStr = string // #FFFFFFFF - I use these
 export type HexInt = number // 0xffffffff - jimp uses these
 
-export type Palette = Record<ChosenBodyPart, HexInt>
-export type FullPalette = Record<BodyPart, HexInt>
-export type Template = Record<BodyPart, HexInt>
+export type HairPalette = Record<ChosenHairPart, HexStr>
+export type Palette = Record<ChosenPart, HexStr>
+export type FullPalette = Record<Part, HexStr>
+export type Template = Record<Part, HexStr>
 export type ColorMap = Record<HexInt, HexInt>
 
 export type SkinConfig = {
@@ -33,10 +38,24 @@ export const formatString = (template: string, mapping: Record<string, string>):
     })
 }
 
-export const hexIntToHexStr = (hexInt: HexInt): HexStr => {
-    return "#" + hexInt.toString(16).padStart(8, "0")
+const inferHair = (hair: HexStr): HexStr => {
+    const { r, g, b, a } = intToRGBA(cssColorToHex(hair))
+    const mult = 0.5255 // 0x86 / 0xFF
+    return "#" + [r * mult, g * mult, b * mult, a]
+        .map(c => Math.floor(c).toString(16).padStart(2, "0"))
+        .join("")
 }
 
-export const hexIntToRgbStr = (hexInt: HexInt): string => {
-    return hexInt.toString(16).padStart(8, "0").slice(0, 6)
-}
+export const buildFullPalette = (palette: Palette): FullPalette => ({
+    ...palette,
+    "0DHAIR1": inferHair(palette["0DHAIR0"]),
+    "1DHAIR1": inferHair(palette["1DHAIR0"]),
+    "2DHAIR1": inferHair(palette["2DHAIR0"]),
+})
+
+export const buildColorMap = (template: Template, palette: FullPalette): ColorMap =>
+    Object.fromEntries(
+        (Object.keys(template) as Part[]).map(part =>
+            [cssColorToHex(template[part]), cssColorToHex(palette[part])]
+        )
+    )

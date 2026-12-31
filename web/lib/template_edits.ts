@@ -1,5 +1,5 @@
 import { type JimpInstance, rgbaToInt, intToRGBA } from "jimp";
-import { formatString, hexIntToRgbStr, type ColorMap, type GroupConfig, type HexInt, type ModConfig, type Palette, type SkinConfig } from "./common"
+import { formatString, type ColorMap, type FullPalette, type GroupConfig, type HexInt, type ModConfig, type SkinConfig } from "./common"
 
 // once each mod
 export const changeEnglishTxt = (template: string, mod: ModConfig): string => {
@@ -48,10 +48,10 @@ export const recolorImage = (img: JimpInstance, colorMap: ColorMap): JimpInstanc
     return newImg
 }
 
-// once
-export const changeHairConfigYaml = (template: string, palette: Palette): string => {
+// once each skin
+export const changeHairConfigYaml = (template: string, palette: FullPalette): string => {
     const colors = Object.fromEntries(
-        Object.entries(palette).map(([part, color]) => [part, hexIntToRgbStr(color)])
+        Object.entries(palette).map(([part, color]) => [part, color.replace("#", "").slice(0, 6)])
     )
     return formatString(template, colors)
 }
