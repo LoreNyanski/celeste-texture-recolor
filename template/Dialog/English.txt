@@ -1,2 +1,3 @@
 SkinModHelper_Grouping__{group_name}= {group_display}
+<!-- Separator -->
 SkinModHelper_Player__{group_name}_{skin_name}= {skin_display}

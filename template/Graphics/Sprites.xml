@@ -8,6 +8,7 @@
           "Graphics/{group_name}/{skin_name}_no_backpack/Sprites.xml"
 
       //////////////////////////////////////////////////////////////////////////////////// -->
+<!-- Separator -->
 <Sprites>
   <_base_settings path="characters/{group_name}/{skin_name}/" start="idle">
     <Origin x="16" y="32" />
@@ -193,6 +194,7 @@
     </Metadata>
   </_base_settings>
   
+  <!-- Separator -->
   <{group_name}_{skin_name} copy="_base_settings" path="characters/{group_name}/{skin_name}/"/>
   <{group_name}_{skin_name}_no_backpack copy="_base_settings" path="characters/{group_name}/{skin_name}_no_backpack/">
     <Anim id="idleC" path="idleC" delay="0.11" goto="idle"/>
@@ -203,4 +205,6 @@
       <Frames path="idleC" hair="0,-2|0,-1|0,-3|0,-2|0,-1|0,-3|0,-1|0,-3|0,-1|0,-2|0,-3|0,-1|0,-2|0,-2|0,-2"/>
     </Metadata>
   </{group_name}_{skin_name}_no_backpack>
+  <!-- Separator -->
+
 </Sprites>
