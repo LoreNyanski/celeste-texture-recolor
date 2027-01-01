@@ -1,4 +1,4 @@
-import paletteJson from "../assets/template_palette.json"
+import paletteJson from "../assets/template-palette.json"
 import type { Template } from "./common"
 
 export const TEMPLATE_PALETTE = paletteJson as Template
