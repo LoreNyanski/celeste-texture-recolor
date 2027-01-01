@@ -70,8 +70,8 @@ export const changeSpritesXml = (template: string, mod: ModConfig): string => {
 
 
     sections.push(formatString(header, {
-        "group_name" : mod.groups[0]?.group_name,
-        "skin_name" : mod.groups[0]?.skins[0]?.skin_name
+        "groupName" : mod.groups[0]?.groupName,
+        "skinName" : mod.groups[0]?.skins[0]?.skinName
     }))
 
     mod.groups.forEach(group => {

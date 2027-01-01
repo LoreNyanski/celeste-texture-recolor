@@ -39,16 +39,16 @@ Creates parent directories if missing then writes text to the specified path.
     p.write_text(txt, encoding="utf-8")
 
 class SkinConfig(TypedDict):
-    skin_name: str
-    skin_display: str
+    skinName: str
+    skinDisplay: str
     palette: Palette
 
 class GroupConfig(TypedDict):
-    group_name: str
-    group_display: str
+    groupName: str
+    groupDisplay: str
     skins: List[SkinConfig]
 
 class ModConfig(TypedDict):
-    mod_name: str
+    modName: str
     groups: List[GroupConfig]
 

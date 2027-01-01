@@ -16,19 +16,19 @@ export type Template = Record<Part, HexStr>
 export type ColorMap = Record<HexInt, HexInt>
 
 export type SkinConfig = {
-    skin_name: string
-    skin_display: string
+    skinName: string
+    skinDisplay: string
     palette: Palette
 }
 
 export type GroupConfig = {
-    group_name: string
-    group_display: string
+    groupName: string
+    groupDisplay: string
     skins: SkinConfig[]
 }
 
 export type ModConfig = {
-    mod_name: string
+    modName: string
     groups: GroupConfig[]
 }
 

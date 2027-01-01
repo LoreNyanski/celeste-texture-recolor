@@ -3,14 +3,14 @@
 
           This xml file should only contain your custom skin sprites.
           To reskin other entities alongside your skin put them in the
-          skin's personal Sprites.xmls. For example, {skin_name}'s Sprites.xmls
-          are located in "Graphics/{group_name}/{skin_name}/Sprites.xml" and
-          "Graphics/{group_name}/{skin_name}_no_backpack/Sprites.xml"
+          skin's personal Sprites.xmls. For example, {skinName}'s Sprites.xmls
+          are located in "Graphics/{groupName}/{skinName}/Sprites.xml" and
+          "Graphics/{groupName}/{skinName}_no_backpack/Sprites.xml"
 
       //////////////////////////////////////////////////////////////////////////////////// -->
 <!-- Separator -->
 <Sprites>
-  <_base_settings path="characters/{group_name}/{skin_name}/" start="idle">
+  <_base_settings path="characters/{groupName}/{skinName}/" start="idle">
     <Origin x="16" y="32" />
 
     <Anim id="idle" path="idle" delay="0.1" goto="idle"/>
@@ -195,8 +195,8 @@
   </_base_settings>
   
   <!-- Separator -->
-  <{group_name}_{skin_name} copy="_base_settings" path="characters/{group_name}/{skin_name}/"/>
-  <{group_name}_{skin_name}_no_backpack copy="_base_settings" path="characters/{group_name}/{skin_name}_no_backpack/">
+  <{groupName}_{skinName} copy="_base_settings" path="characters/{groupName}/{skinName}/"/>
+  <{groupName}_{skinName}_no_backpack copy="_base_settings" path="characters/{groupName}/{skinName}_no_backpack/">
     <Anim id="idleC" path="idleC" delay="0.11" goto="idle"/>
 
     <Metadata length="4" old="false">
@@ -204,7 +204,7 @@
       <Frames path="idleB" hair="0,-2|0,-2|0,-2|0,-2|0,-2|0,-2|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3|0,-3"/>
       <Frames path="idleC" hair="0,-2|0,-1|0,-3|0,-2|0,-1|0,-3|0,-1|0,-3|0,-1|0,-2|0,-3|0,-1|0,-2|0,-2|0,-2"/>
     </Metadata>
-  </{group_name}_{skin_name}_no_backpack>
+  </{groupName}_{skinName}_no_backpack>
   <!-- Separator -->
 
 </Sprites>

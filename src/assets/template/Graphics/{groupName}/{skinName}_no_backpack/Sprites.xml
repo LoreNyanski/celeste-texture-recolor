@@ -8,7 +8,7 @@
       ///////////////////////////////////////////////////////////////////////////////////////////////////////// -->
 <Sprites>
 
-  <payphone path="cutscenes/payphone/{group_name}/{skin_name}/" start="idle">
+  <payphone path="cutscenes/payphone/{groupName}/{skinName}_no_backpack/" start="idle">
     <Justify x=".5" y="1" />
     <Loop id="idle" path="phone" delay="0.1" frames="0"/>
     <Anim id="pickUp" path="phone" delay="0.08" frames="1-11"/>
@@ -20,7 +20,7 @@
     <Loop id="monsterIdle" path="phone" delay="0.2" frames="83-87"/>
   </payphone>
 
-  <lookout path="objects/lookout/{group_name}/{skin_name}/" start="idle">
+  <lookout path="objects/lookout/{groupName}/{skinName}_no_backpack/" start="idle">
     <Justify x=".5" y="1" />
     <Loop id="idle" path="lookout" delay="0.1" frames="5*9,6"/>
     <Anim id="lookRight" path="lookout" delay="0.08" frames="0-4" goto="looking"/>
@@ -36,11 +36,11 @@
     <Loop id="lookingUpLeft" path="lookout" frames="14"/>
   </lookout>
 
-  <HonlyHelper_CatPetter path="characters/{group_name}/{skin_name}/modded/HonlyHelper/" start="pet">
+  <HonlyHelper_CatPetter path="characters/{groupName}/{skinName}_no_backpack/modded/HonlyHelper/" start="pet">
     <Loop id="pet" path="player_pet" delay="0.15"/>
   </HonlyHelper_CatPetter>
 
-  <CollabUtils2_sitBench path="characters/{group_name}/{skin_name}/modded/CollabUtils2/" start="sit">
+  <CollabUtils2_sitBench path="characters/{groupName}/{skinName}_no_backpack/modded/CollabUtils2/" start="sit">
     <Justify x="0.5" y="1.0" />
     <Anim id="sit" path="sitBench" delay=".08" frames="0-17"/>
     <Anim id="sitHair" path="sitBenchHair" delay=".08" frames="0-17"/>

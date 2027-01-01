@@ -45,17 +45,17 @@ Lastly, run src/main.py. Each skin roughly takes 10 seconds to make, so this mig
 If you are curious, the python script does the following:
 1. Create Dialog\English.txt:
     - Copy the template lines for each group and skin.
-    - For each of those, formats the {group_name} and {skin_name} placeholders.
+    - For each of those, formats the {groupName} and {skinName} placeholders.
 2. Create Graphics\:
     - Copies the entire template\Gameplay folder 
-    - For each skin, formats the {group_name} and {skin_name} placeholder directory names.
+    - For each skin, formats the {groupName} and {skinName} placeholder directory names.
     - For each image in this directory, uses each skin's palette to recolor the sprites
     - For each skin, formats the placeholders in the skin's HairConfig.yaml 
     - For each skin, formats the placeholders in the skin's Sprite.xml
 3. In Graphics\Sprites.xml:
     - For each skin, copies the 2 template divs and formats the placeholders.
 4. Everest.yaml:
-    - Formats the {mod_name} placeholder.
+    - Formats the {modName} placeholder.
 3. In SkinModeHelperConfig.yaml:
     - For each skin, copies the 2 template groups and formats the placeholders.
 

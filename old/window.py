@@ -94,7 +94,7 @@ if __name__ == "__main__":
     template = validate_template(json.loads(template_txt))
     color_map_ref: ColorMap = {hex_to_color(key) : hex_to_color(key) for key in template.keys()}
 
-    img_dir = TEMPLATE_GRAPHICS_DIR / "Atlases" / "Gameplay" / "characters" / "{group_name}" / "{skin_name}"
+    img_dir = TEMPLATE_GRAPHICS_DIR / "Atlases" / "Gameplay" / "characters" / "{groupName}" / "{skinName}"
     imgs = [
         Image.open(img_dir / "idle00.png"),
         Image.open(img_dir / "jumpFast00.png"),

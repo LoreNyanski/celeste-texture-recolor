@@ -30,9 +30,9 @@ English.txt contains all the skin's display names.
 
     lines = []
     for group in mod["groups"]:
-        lines.append(group_template.format(group_name = group["group_name"], group_display = group["group_display"]))
+        lines.append(group_template.format(groupName = group["groupName"], groupDisplay = group["groupDisplay"]))
         for skin in group["skins"]:
-            lines.append(skin_template.format(group_name = group["group_name"], skin_name = skin["skin_name"], skin_display = skin["skin_display"]))
+            lines.append(skin_template.format(groupName = group["groupName"], skinName = skin["skinName"], skinDisplay = skin["skinDisplay"]))
     out = "\n".join(lines)
 
     out_path = out_dir / "Dialog" / "English.txt"
@@ -63,8 +63,8 @@ Copies the contents of the template Graphics folder to out_dir/Graphics, then do
             # copy the template to temp
             if TEMP_DIR.exists(): rmtree(TEMP_DIR)
             name_map = {
-                "{skin_name}" : skin["skin_name"],
-                "{group_name}" : group["group_name"]
+                "{skinName}" : skin["skinName"],
+                "{groupName}" : group["groupName"]
             }
             copy_and_rename(TEMPLATE_GRAPHICS_DIR, TEMP_DIR, name_map)
 
@@ -90,15 +90,15 @@ Sprites.xml contains the animation settings for every skin in the mod.
     template = TEMPLATE_SPRITES_XML_PATH.read_text(encoding="utf-8")
     beginning, rest = template.split("</_base_settings>")
     beginning = beginning + "</_base_settings>"
-    beginning.replace("{skin_name}", mod["groups"][0]["skins"][0]["skin_name"])
-    beginning.replace("{group_name}", mod["groups"][0]["group_name"])
-    skin_template, end = rest.split("</{group_name}_{skin_name}_no_backpack>")
-    skin_template = skin_template + "</{group_name}_{skin_name}_no_backpack>"
+    beginning.replace("{skinName}", mod["groups"][0]["skins"][0]["skinName"])
+    beginning.replace("{groupName}", mod["groups"][0]["groupName"])
+    skin_template, end = rest.split("</{groupName}_{skinName}_no_backpack>")
+    skin_template = skin_template + "</{groupName}_{skinName}_no_backpack>"
 
     sections = []
     for group in mod["groups"]:
         for skin in group["skins"]:
-            sections.append(skin_template.format(skin_name = skin["skin_name"], group_name = group["group_name"]))
+            sections.append(skin_template.format(skinName = skin["skinName"], groupName = group["groupName"]))
     out = beginning + "\n\n".join(sections) + end
 
     out_path = out_dir / "Graphics" / "Sprites.xml"
@@ -114,7 +114,7 @@ everest.yaml contatins the dependencies and display name of the mod.
     '''
     template = TEMPLATE_EVEREST_YAML_PATH.read_text(encoding="utf-8")
 
-    out = template.format(mod_name = mod["mod_name"])
+    out = template.format(modName = mod["modName"])
 
     out_path = out_dir / "everest.yaml"
     write_text(out_path, out)
@@ -133,7 +133,7 @@ the location of the skin's sprites, which group a skin belongs in etc.
     sections = []
     for group in mod["groups"]:
         for skin in group["skins"]:
-            sections.append(template.format(skin_name = skin["skin_name"], group_name = group["group_name"]))
+            sections.append(template.format(skinName = skin["skinName"], groupName = group["groupName"]))
     out = "\n\n".join(sections)
 
     out_path = out_dir / "SkinModHelperConfig.yaml"
@@ -145,7 +145,7 @@ def run(out_dir: Path, mod: ModConfig):
     '''
 Creates the entire mod folder in out_dir based on the mod given.
     '''
-    mod_dir = out_dir / mod["mod_name"]
+    mod_dir = out_dir / mod["modName"]
     if mod_dir.exists(): rmtree(mod_dir)
     mod_dir.mkdir(parents=True, exist_ok=True)
 

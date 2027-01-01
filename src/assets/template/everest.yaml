@@ -1,4 +1,4 @@
-- Name: "{mod_name}"
+- Name: "{modName}"
   Version: 1.0.0
   Dependencies:
   - Name: Everest

@@ -46,15 +46,15 @@ def validate_palette(dictionary: Dict) -> Palette:
 
 def validate_skin(d: Dict) -> SkinConfig:
     palette = validate_hair_secondaries(validate_palette(d["palette"]))
-    return {"skin_name": d["skin_name"], "skin_display": d["skin_display"], "palette": palette}
+    return {"skinName": d["skinName"], "skinDisplay": d["skinDisplay"], "palette": palette}
 
 def validate_group(d: Dict) -> GroupConfig:
     skins = [validate_skin(s) for s in d["skins"]]
-    return {"group_name": d["group_name"], "group_display": d["group_display"], "skins": skins}
+    return {"groupName": d["groupName"], "groupDisplay": d["groupDisplay"], "skins": skins}
 
 def validate_mod_config(d: Dict) -> ModConfig:
     groups = [validate_group(g) for g in d["groups"]]
-    return {"mod_name": d["mod_name"], "groups": groups}
+    return {"modName": d["modName"], "groups": groups}
 
 def validate_template(dictionary: Dict) -> Template:
     '''makes sure the dictionary is a valid hex to body part mapping'''

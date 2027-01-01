@@ -30,5 +30,5 @@ def change_all_sprites_xml(dir: Path, group: GroupConfig, skin: SkinConfig):
             if not file_name == "Sprites.xml": continue
             file_path = root / file_name
             sprites_template = file_path.read_text("utf-8")
-            out = sprites_template.format(skin_name = skin["skin_name"], group_name = group["group_name"])
+            out = sprites_template.format(skinName = skin["skinName"], groupName = group["groupName"])
             file_path.write_text(out, encoding="utf-8")
