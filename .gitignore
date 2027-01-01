@@ -3,3 +3,5 @@ __pycache__
 py.sh
 *.zip
 out/
+dist
+node_modules
