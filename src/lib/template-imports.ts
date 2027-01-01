@@ -11,7 +11,7 @@ const stripPaths = (contentByPath: Record<string, string>): Record<string, strin
 }
 
 // multiple per skin imports
-export const INDIVIDUAL_SPRITES_XMLS = stripPaths(import.meta.glob<string>("/src/assets/template/Graphics/*/**/Sprites.xml", {
+export const SKIN_SPRITES_XMLS = stripPaths(import.meta.glob<string>("/src/assets/template/Graphics/*/**/Sprites.xml", {
     eager: true, query: "?raw", import: "default"
 }))
 

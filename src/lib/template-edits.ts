@@ -2,14 +2,14 @@ import { type JimpInstance, rgbaToInt, intToRGBA } from "jimp";
 import { formatString, type ColorMap, type FullPalette, type GroupConfig, type HexInt, type ModConfig, type SkinConfig } from "./common"
 
 // for every file belonging to a single skin
-export const changeIndividualPath = (path: string, group: GroupConfig, skin: SkinConfig): string => {
+export const buildSkinPath = (path: string, group: GroupConfig, skin: SkinConfig): string => {
     const {skins: _skin, ...groupNames} = group
     const {palette: _pal, ...skinNames} = skin
     return formatString(path, { ...groupNames, ...skinNames})   
 }
 
 // multiple times each skin
-export const recolorImage = (img: JimpInstance, colorMap: ColorMap): JimpInstance => {
+export const buildRecoloredImage = (img: JimpInstance, colorMap: ColorMap): JimpInstance => {
     const newImg: JimpInstance = img.clone()
     const { data } = newImg.bitmap
     
@@ -38,7 +38,7 @@ export const recolorImage = (img: JimpInstance, colorMap: ColorMap): JimpInstanc
 }
 
 // twice each skin
-export const changeHairConfigYaml = (template: string, palette: FullPalette): string => {
+export const buildHairConfigYaml = (template: string, palette: FullPalette): string => {
     const colors = Object.fromEntries(
         Object.entries(palette).map(([part, color]) => [part, color.replace("#", "").slice(0, 6)])
     )
@@ -46,7 +46,7 @@ export const changeHairConfigYaml = (template: string, palette: FullPalette): st
 }
 
 // twice each skin
-export const changeIndividualSpritesXml = (template: string, group: GroupConfig, skin: SkinConfig): string => {
+export const buildSkinSpritesXml = (template: string, group: GroupConfig, skin: SkinConfig): string => {
     const {skins: _skin, ...groupNames} = group
     const {palette: _pal, ...skinNames} = skin
     return formatString(template, { ...groupNames, ...skinNames})
@@ -55,7 +55,7 @@ export const changeIndividualSpritesXml = (template: string, group: GroupConfig,
 
 
 // once each mod
-export const changeEnglishTxt = (template: string, mod: ModConfig): string => {
+export const buildEnglishTxt = (template: string, mod: ModConfig): string => {
 
     const [groupTemplate, skinTemplate] = template.split("<!-- Separator -->").map((value) => value.trim())
     const sections: string[] = []
@@ -73,7 +73,7 @@ export const changeEnglishTxt = (template: string, mod: ModConfig): string => {
 }
 
 // once each mod
-export const changeSpritesXml = (template: string, mod: ModConfig): string => {
+export const buildSpritesXml = (template: string, mod: ModConfig): string => {
     const [comment, header, skinTemplate, end] = template.split("<!-- Separator -->").map((value) => value.trim())
     const sections: string[] = [comment]
 
@@ -96,14 +96,14 @@ export const changeSpritesXml = (template: string, mod: ModConfig): string => {
 }
 
 // once each mod
-export const changeEverestYaml = (template: string, mod: ModConfig): string => {
+export const buildEverestYaml = (template: string, mod: ModConfig): string => {
     template = template.trim()
     const {groups: _grp, ...modNames} = mod
     return formatString(template, modNames)
 }
 
 // once each mod
-export const changeSkinModHelperConfigYaml = (template: string, mod: ModConfig): string => {
+export const buildSkinModHelperConfigYaml = (template: string, mod: ModConfig): string => {
     template = template.trim()
     const sections: string[] = []
 
