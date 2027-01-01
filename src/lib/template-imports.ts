@@ -1,7 +1,7 @@
 import paletteJson from "../assets/template-palette.json"
-import type { Template } from "./common"
+import type { FullPalette } from "./common"
 
-export const TEMPLATE_PALETTE = paletteJson as Template
+export const TEMPLATE_PALETTE = paletteJson as FullPalette
 
 // multiple per skin imports
 export const INDIVIDUAL_SPRITES_XMLS = import.meta.glob<string>("/src/assets/template/Graphics/*/**/Sprites.xml", {

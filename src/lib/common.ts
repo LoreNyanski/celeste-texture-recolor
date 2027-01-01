@@ -12,7 +12,6 @@ export type HexInt = number // 0xffffffff - jimp uses these
 export type HairPalette = Record<ChosenHairPart, HexStr>
 export type Palette = Record<ChosenPart, HexStr>
 export type FullPalette = Record<Part, HexStr>
-export type Template = Record<Part, HexStr>
 export type ColorMap = Record<HexInt, HexInt>
 
 export type SkinConfig = {
@@ -53,9 +52,9 @@ export const buildFullPalette = (palette: Palette): FullPalette => ({
     "2DHAIR1": inferHair(palette["2DHAIR0"]),
 })
 
-export const buildColorMap = (template: Template, palette: FullPalette): ColorMap =>
+export const buildColorMap = (fromPalette: FullPalette, toPalette: FullPalette): ColorMap =>
     Object.fromEntries(
-        (Object.keys(template) as Part[]).map(part =>
-            [cssColorToHex(template[part]), cssColorToHex(palette[part])]
+        (Object.keys(fromPalette) as Part[]).map(part =>
+            [cssColorToHex(fromPalette[part]), cssColorToHex(toPalette[part])]
         )
     )
