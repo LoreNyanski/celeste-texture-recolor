@@ -6,7 +6,9 @@ import { Jimp, JimpMime, type JimpInstance } from "jimp";
 
 const loadImages = async (urlByPath: Record<string, string>): Promise<Record<string, JimpInstance>> => {
     return Object.fromEntries(await Promise.all(
-        Object.entries(urlByPath).map(async ([path, url]): Promise<[string, JimpInstance]> => [path, await Jimp.read(url)])
+        Object.entries(urlByPath).map(
+            async ([path, url]): Promise<[string, JimpInstance]> => [path, await Jimp.read(url)]
+        )
     ))
 }
 
