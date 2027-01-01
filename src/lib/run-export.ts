@@ -4,12 +4,21 @@ import { CHARACTER_CONFIG_YAMLS, ENGLISH_TXT, EVEREST_YAML, HAIR_CONFIG_YAMLS, I
 import { buildEnglishTxt, buildEverestYaml, buildHairConfigYaml, buildSkinPath, buildSkinSpritesXml, buildSkinModHelperConfigYaml, buildSpritesXml, buildRecoloredImage } from "./template-edits";
 import { Jimp, JimpMime, type JimpInstance } from "jimp";
 
+// browsers refuse requests (ERR_INSUFFICIENT_RESOURCES) if too many are pending at once
+const LOAD_BATCH_SIZE = 50
+
 const loadImages = async (urlByPath: Record<string, string>): Promise<Record<string, JimpInstance>> => {
-    return Object.fromEntries(await Promise.all(
-        Object.entries(urlByPath).map(
-            async ([path, url]): Promise<[string, JimpInstance]> => [path, await Jimp.read(url)]
-        )
-    ))
+    const entries = Object.entries(urlByPath)
+    const imgByPath: Record<string, JimpInstance> = {}
+
+    for (let i = 0; i < entries.length; i += LOAD_BATCH_SIZE) {
+        const batch = entries.slice(i, i + LOAD_BATCH_SIZE)
+        await Promise.all(batch.map(async ([path, url]) => {
+            imgByPath[path] = await Jimp.read(url) as JimpInstance
+        }))
+    }
+
+    return imgByPath
 }
 
 const addModifiedTemplates = (zip: JSZip, contentByPath: Record<string, string>, contentModification: (content: string) => string, pathModification: (path: string) => string = path => path) => {
