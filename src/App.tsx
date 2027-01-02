@@ -1,30 +1,18 @@
 import modConfigJson from "./assets/FRG_Valentines.json"
+import ExportButton from "./components/ExportButton"
 import type { ModConfig } from "./lib/common"
-import { runExport } from "./lib/run-export"
 
 const App = () => {
-
-  const run = async () => {
-    const modConfig = modConfigJson as ModConfig
-    const zip = await runExport(modConfig)
-    const blob = await zip.generateAsync({type:"blob"})
-
-    const element = document.createElement("a")
-    element.href = URL.createObjectURL(blob)
-    element.download = modConfig.modName + ".zip"
-
-    document.body.appendChild(element)
-    element.click()
-  }
+  const modConfig = modConfigJson as ModConfig
 
   return (
     <>
       <h1 className="p-8 text-3xl font-bold text-purple-600">
         Celeste Texture Recolor
       </h1>
-      <button onClick={run}>
+      <ExportButton modConfig={modConfig}>
         Download FRG Valentines :D
-      </button>
+      </ExportButton>
     </>
 
   )
