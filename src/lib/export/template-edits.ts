@@ -1,4 +1,4 @@
-import { formatString } from "../format-string"
+import { formatString } from "../utils"
 import type { FullPalette, GroupConfig, ModConfig, SkinConfig } from "../types"
 
 // for every file belonging to a single skin
