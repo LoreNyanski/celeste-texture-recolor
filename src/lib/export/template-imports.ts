@@ -1,5 +1,5 @@
-import paletteJson from "../assets/template-palette.json"
-import type { FullPalette } from "./common"
+import paletteJson from "../../assets/template-palette.json"
+import type { FullPalette } from "../types"
 
 const stripPaths = (contentByPath: Record<string, string>): Record<string, string> => {
     const START_INDEX = "/src/assets/template/".length

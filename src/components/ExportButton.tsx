@@ -1,6 +1,7 @@
 import { type ReactNode } from "react"
-import type { ModConfig } from "../lib/common"
-import { runExport } from "../lib/run-export"
+import { downloadBlob } from "../lib/download-blob"
+import { runExport } from "../lib/export/run-export"
+import type { ModConfig } from "../lib/types"
 
 type ExportButtonProps = {
     modConfig : ModConfig
@@ -13,13 +14,7 @@ const ExportButton = ( { modConfig, className, children }: ExportButtonProps ) =
   const handleExport = async () => {
     const zip = await runExport(modConfig)
     const blob = await zip.generateAsync({type:"blob"})
-
-    const element = document.createElement("a")
-    element.href = URL.createObjectURL(blob)
-    element.download = modConfig.modName + ".zip"
-
-    document.body.appendChild(element)
-    element.click()
+    downloadBlob(blob, modConfig.modName + ".zip")
   }
 
   return (

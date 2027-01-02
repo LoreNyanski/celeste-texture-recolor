@@ -1,6 +1,6 @@
 import modConfigJson from "./assets/FRG_Valentines.json"
 import ExportButton from "./components/ExportButton"
-import type { ModConfig } from "./lib/common"
+import type { ModConfig } from "./lib/types"
 
 const App = () => {
   const modConfig = modConfigJson as ModConfig

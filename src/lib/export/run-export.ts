@@ -1,10 +1,12 @@
 import JSZip from "jszip";
-import { buildColorMap, buildFullPalette, type ModConfig } from "./common";
+import { buildColorMap, buildFullPalette } from "../palette";
+import { buildRecoloredImage } from "../image";
+import type { ModConfig } from "../types";
 import { CHARACTER_CONFIG_YAMLS, ENGLISH_TXT, EVEREST_YAML, HAIR_CONFIG_YAMLS, IMAGES, SKIN_SPRITES_XMLS, SKIN_MOD_HELPER_CONFIG_YAML, SPRITES_XML, TEMPLATE_PALETTE } from "./template-imports";
-import { buildEnglishTxt, buildEverestYaml, buildHairConfigYaml, buildSkinPath, buildSkinSpritesXml, buildSkinModHelperConfigYaml, buildSpritesXml, buildRecoloredImage } from "./template-edits";
+import { buildEnglishTxt, buildEverestYaml, buildHairConfigYaml, buildSkinPath, buildSkinSpritesXml, buildSkinModHelperConfigYaml, buildSpritesXml } from "./template-edits";
 import { Jimp, JimpMime, type JimpInstance } from "jimp";
 
-// browsers refuse requests (ERR_INSUFFICIENT_RESOURCES) if too many are pending at once
+// browsers refuse too many requests at once grrrr
 const LOAD_BATCH_SIZE = 50
 
 const loadImages = async (urlByPath: Record<string, string>): Promise<Record<string, JimpInstance>> => {
